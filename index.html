@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <!-- Apple HIG Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=prism2">
+  <link rel="stylesheet" href="styles.css?v=prism3">
 </head>
 <body>
   <!-- Apple Subtle Ambient Glow Lights -->
@@ -1493,33 +1493,12 @@
 
   <!-- Mobile Bottom Liquid Glass Dock (< 768px) -->
   <nav class="mobile-dock-wrap" aria-label="Mobile Dock Navigation">
-    <div class="dock-more-popover" id="dockMorePopover" aria-hidden="true">
-      <div class="dock-more-grid">
-        <a href="#skills" class="dock-more-item" data-route="skills">
-          <span class="dock-more-icon"><i class="fa-solid fa-layer-group"></i></span>
-          <span class="dock-more-label">Skills</span>
-        </a>
-        <a href="#education" class="dock-more-item" data-route="education">
-          <span class="dock-more-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-          <span class="dock-more-label">Education</span>
-        </a>
-        <a href="#achievements" class="dock-more-item" data-route="achievements">
-          <span class="dock-more-icon"><i class="fa-solid fa-trophy"></i></span>
-          <span class="dock-more-label">Honors</span>
-        </a>
-        <a href="Battula_Bhargav_Resume.pdf" target="_blank" download class="dock-more-item dock-more-resume">
-          <span class="dock-more-icon"><i class="fa-solid fa-file-arrow-down"></i></span>
-          <span class="dock-more-label">Resume</span>
-        </a>
-      </div>
-    </div>
-
     <div class="mobile-dock" id="mobileDock">
       <a href="#hero" class="dock-item active" data-route="hero" aria-label="Home">
         <span class="dock-icon"><i class="fa-solid fa-house"></i></span>
         <span class="dock-label">Home</span>
       </a>
-      <a href="#identity" class="dock-item" data-route="identity" aria-label="Identity">
+      <a href="#identity" class="dock-item" data-route="identity" aria-label="About">
         <span class="dock-icon"><i class="fa-solid fa-user"></i></span>
         <span class="dock-label">About</span>
       </a>
@@ -1527,18 +1506,26 @@
         <span class="dock-icon"><i class="fa-solid fa-code"></i></span>
         <span class="dock-label">Projects</span>
       </a>
-      <a href="#experience" class="dock-item" data-route="experience" aria-label="Experience">
+      <a href="#skills" class="dock-item" data-route="skills" aria-label="Skills">
+        <span class="dock-icon"><i class="fa-solid fa-layer-group"></i></span>
+        <span class="dock-label">Skills</span>
+      </a>
+      <a href="#education" class="dock-item" data-route="education" aria-label="Education">
+        <span class="dock-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span class="dock-label">Edu</span>
+      </a>
+      <a href="#experience" class="dock-item" data-route="experience" aria-label="Work &amp; Experience">
         <span class="dock-icon"><i class="fa-solid fa-briefcase"></i></span>
         <span class="dock-label">Work</span>
+      </a>
+      <a href="#achievements" class="dock-item" data-route="achievements" aria-label="Honors &amp; Achievements">
+        <span class="dock-icon"><i class="fa-solid fa-trophy"></i></span>
+        <span class="dock-label">Honors</span>
       </a>
       <a href="#contact" class="dock-item" data-route="contact" aria-label="Contact">
         <span class="dock-icon"><i class="fa-solid fa-envelope"></i></span>
         <span class="dock-label">Contact</span>
       </a>
-      <button type="button" class="dock-item dock-more-btn" id="dockMoreBtn" aria-expanded="false" aria-controls="dockMorePopover" aria-label="More Sections">
-        <span class="dock-icon"><i class="fa-solid fa-grip"></i></span>
-        <span class="dock-label">More</span>
-      </button>
     </div>
   </nav>
 

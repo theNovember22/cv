@@ -6881,14 +6881,15 @@ body.light-theme .contact-letter-surface {
   }
 
   .skills-marquee-wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
     padding: 0 !important;
   }
 
   .skills-marquee-track,
   .skills-marquee-track.reverse {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-    margin-top: 8px !important;
+    display: contents !important;
   }
 
   .skills-marquee-track .skill-box-card:nth-child(n+11) {
@@ -7360,14 +7361,14 @@ body.light-theme .contact-letter-surface {
     transform: translateX(-50%) translateY(0);
   }
 
-  /* Floating macOS / iOS Optical Prism Liquid Glass Bottom Dock */
+  /* Floating macOS / iOS Optical Prism Liquid Glass Bottom Dock (All 8 Pages Visible) */
   .mobile-dock-wrap {
     display: flex;
     flex-direction: column;
     align-items: center;
     position: fixed;
-    left: 10px;
-    right: 10px;
+    left: 6px;
+    right: 6px;
     bottom: max(10px, env(safe-area-inset-bottom, 10px));
     z-index: 1050;
     pointer-events: none;
@@ -7375,12 +7376,15 @@ body.light-theme .contact-letter-surface {
 
   .mobile-dock {
     pointer-events: auto;
-    width: min(440px, 100%);
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    width: min(460px, 100%);
+    display: flex;
     align-items: center;
-    gap: 2px;
-    padding: 6px;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 1px;
+    padding: 5px 4px;
     border-radius: 26px;
     border: 1px solid transparent;
     background-clip: padding-box, border-box;
@@ -7397,16 +7401,21 @@ body.light-theme .contact-letter-surface {
       inset -1.5px 0 3px rgba(225, 130, 255, 0.22);
   }
 
+  .mobile-dock::-webkit-scrollbar {
+    display: none;
+  }
+
   .dock-item {
     position: relative;
+    flex: 1 0 42px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 3px;
-    min-height: 48px;
-    padding: 5px 2px 6px;
-    border-radius: 18px;
+    min-height: 46px;
+    padding: 5px 1px 6px;
+    border-radius: 17px;
     border: 1px solid transparent;
     background: transparent;
     color: rgba(235, 235, 245, 0.72);
@@ -7422,16 +7431,16 @@ body.light-theme .contact-letter-surface {
   }
 
   .dock-icon {
-    font-size: 0.98rem;
+    font-size: 0.90rem;
     line-height: 1;
     display: grid;
     place-items: center;
   }
 
   .dock-label {
-    font-size: 0.62rem;
+    font-size: 0.55rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
     line-height: 1;
     white-space: nowrap;
   }
