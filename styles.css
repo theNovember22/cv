@@ -457,6 +457,10 @@ body.light-theme .nav-link.active {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 
+.btn-header-resume .btn-cv-badge {
+  display: none;
+}
+
 .mobile-menu-btn {
   display: none;
   width: 40px;
@@ -6323,19 +6327,37 @@ body.light-theme .terminal-chip {
   }
 }
 
-/* Mobile Phone Navigation: Compact Top Utility Pill + Floating Liquid Glass Dock (< 768px) */
+/* Mobile Phone Header: Frameless Logo + Name Top-Left & Two Circular Liquid Glass Buttons (< 768px) */
 @media (max-width: 767.98px) {
   .header-wrapper {
-    top: max(10px, env(safe-area-inset-top, 10px));
-    padding: 0 12px;
+    position: relative;
+    top: 0;
+    padding: max(14px, env(safe-area-inset-top, 14px)) 16px 4px;
   }
 
-  .navbar {
-    padding: 7px 12px;
+  .navbar,
+  .navbar:hover,
+  body.light-theme .navbar,
+  body.light-theme .navbar:hover {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+
+  .navbar-spotlight {
+    display: none !important;
   }
 
   .nav-menu {
     display: none !important;
+  }
+
+  .brand {
+    gap: 10px;
   }
 
   .brand-role {
@@ -6343,33 +6365,65 @@ body.light-theme .terminal-chip {
   }
 
   .brand-badge {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
   }
 
   .brand-name {
-    font-size: 0.92rem;
+    font-size: 0.96rem;
+    font-weight: 700;
   }
 
   .nav-controls {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
   }
 
-  .btn-header-resume {
+  .btn-header-resume .btn-resume-icon,
+  .btn-header-resume .btn-resume-label {
+    display: none;
+  }
+
+  .btn-header-resume .btn-cv-badge {
     display: inline-flex;
-    padding: 6px 12px;
-    min-height: 36px;
+    align-items: center;
+    justify-content: center;
     font-size: 0.76rem;
-    gap: 5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    line-height: 1;
   }
 
+  .btn-header-resume,
   .theme-toggle-btn {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    min-height: 36px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #F5F5F7;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.20),
+      0 8px 20px rgba(0, 0, 0, 0.32);
+  }
+
+  body.light-theme .btn-header-resume,
+  body.light-theme .theme-toggle-btn {
+    background: rgba(145, 151, 164, 0.20);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    color: #111113;
+    box-shadow:
+      inset 0 1px 1px #FFFFFF,
+      0 0 0 0.75px rgba(0, 0, 0, 0.12),
+      0 6px 16px rgba(15, 23, 42, 0.10);
   }
 
   .multipage-shell {

@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <!-- Apple HIG Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=dock3">
+  <link rel="stylesheet" href="styles.css?v=dock4">
 </head>
 <body>
   <!-- Apple Subtle Ambient Glow Lights -->
@@ -62,9 +62,10 @@
       </ul>
 
       <div class="nav-controls">
-        <a href="Battula_Bhargav_Resume.pdf" target="_blank" download class="btn-header-resume">
-          <i class="fa-solid fa-download"></i>
-          <span>Resume</span>
+        <a href="Battula_Bhargav_Resume.pdf" target="_blank" download class="btn-header-resume" title="Download CV / Resume" aria-label="Download CV">
+          <i class="fa-solid fa-download btn-resume-icon"></i>
+          <span class="btn-resume-label">Resume</span>
+          <span class="btn-cv-badge" aria-hidden="true">CV</span>
         </a>
         <button class="theme-toggle-btn" id="themeToggle" type="button" aria-label="Toggle Apple Color Scheme">
           <i class="fa-solid fa-sun" id="themeIcon"></i>
