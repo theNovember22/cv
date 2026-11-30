@@ -420,8 +420,9 @@ document.addEventListener("DOMContentLoaded", () => {
   revealElements.forEach((el) => revealObserver.observe(el));
 
   // ==========================================
-  // 9 & 11. Multipage Hash Router & Mobile Bottom Dock
+  // 9 & 11. Desktop/iPad Scrollspy + Mobile-Only Multipage Router & Dock
   // ==========================================
+  const MOBILE_BREAKPOINT = 768;
   const pageViews = document.querySelectorAll(".page-view");
   const navLinks = document.querySelectorAll(".nav-link");
   const dockItems = document.querySelectorAll(".mobile-dock .dock-item[data-route]");
@@ -431,6 +432,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const MORE_ROUTES = new Set(["skills", "education", "achievements"]);
   const ROUTE_ALIASES = { about: "identity" };
   const VALID_ROUTES = new Set(Array.from(pageViews, (sec) => sec.id));
+
+  function isMobileViewport() {
+    return window.innerWidth < MOBILE_BREAKPOINT;
+  }
 
   function setDockMoreState(open) {
     if (!dockMorePopover || !dockMoreBtn) return;
@@ -474,17 +479,49 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function navigateTo(rawRoute, options = {}) {
-    const routeId = resolveRoute(rawRoute);
-    let activeSection = null;
+  function scrollSpy() {
+    if (isMobileViewport()) return;
+    const scrollPos = window.scrollY + 140;
+    let activeId = "hero";
 
     pageViews.forEach((section) => {
-      const isMatch = section.id === routeId;
-      section.classList.toggle("active", isMatch);
-      if (isMatch) activeSection = section;
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      if (scrollPos >= top && scrollPos < top + height) {
+        activeId = section.id;
+      }
     });
 
-    revealActivePage(activeSection);
+    syncRouteNavigation(activeId);
+  }
+
+  function navigateTo(rawRoute, options = {}) {
+    const routeId = resolveRoute(rawRoute);
+    const targetSection = document.getElementById(routeId);
+
+    if (!isMobileViewport()) {
+      setDockMoreState(false);
+      if (targetSection && options.scrollToSection !== false) {
+        targetSection.scrollIntoView({ behavior: options.instant ? "auto" : "smooth", block: "start" });
+      }
+      syncRouteNavigation(routeId);
+      if (options.updateHash !== false) {
+        const targetHash = `#${routeId}`;
+        try {
+          if (options.replace) history.replaceState(null, "", targetHash);
+          else history.pushState(null, "", targetHash);
+        } catch (err) {
+          window.location.hash = targetHash;
+        }
+      }
+      return;
+    }
+
+    pageViews.forEach((section) => {
+      section.classList.toggle("active", section.id === routeId);
+    });
+
+    revealActivePage(targetSection);
     syncRouteNavigation(routeId);
     setDockMoreState(false);
 
@@ -516,6 +553,29 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  function syncViewportMode() {
+    if (isMobileViewport()) {
+      navigateTo(window.location.hash || "#hero", {
+        replace: true,
+        updateHash: Boolean(window.location.hash),
+        scrollToTop: false
+      });
+    } else {
+      setDockMoreState(false);
+      scrollSpy();
+      requestAnimationFrame(() => {
+        if (typeof refreshExperienceRunway === "function") {
+          refreshExperienceRunway();
+        }
+      });
+    }
+  }
+
+  window.addEventListener("scroll", scrollSpy, { passive: true });
+  window.addEventListener("resize", () => {
+    syncViewportMode();
+  }, { passive: true });
 
   if (dockMoreBtn && dockMorePopover) {
     dockMoreBtn.addEventListener("click", (e) => {
@@ -890,10 +950,9 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", syncPlayingCardsMobileDefault, { passive: true });
   syncPlayingCardsMobileDefault();
 
-  navigateTo(window.location.hash || "#hero", {
-    replace: true,
-    updateHash: Boolean(window.location.hash),
-    scrollToTop: false
-  });
+  syncViewportMode();
+  if (!isMobileViewport() && window.location.hash) {
+    navigateTo(window.location.hash, { replace: true, instant: true });
+  }
 
 });

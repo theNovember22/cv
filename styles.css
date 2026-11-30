@@ -6214,26 +6214,19 @@ body.light-theme .terminal-chip {
 }
 
 /* ==========================================================================
-   Multipage View Architecture, iPad Upper Navbar & Mobile Liquid Glass Dock
+   Multipage View Architecture (< 768px Mobile Only), iPad Upper Navbar & Dock
    ========================================================================== */
 .multipage-shell {
-  min-height: calc(100dvh - 148px);
-  display: flex;
-  flex-direction: column;
+  display: block;
 }
 
 .page-view {
-  display: none;
-  width: 100%;
-}
-
-.page-view.active {
   display: block;
-  flex: 1;
-  animation: pageFadeIn 0.26s ease;
+  width: 100%;
+  scroll-margin-top: 84px;
 }
 
-.hero-section.page-view.active {
+.hero-section.page-view {
   display: flex;
 }
 
@@ -6381,6 +6374,23 @@ body.light-theme .terminal-chip {
 
   .multipage-shell {
     min-height: calc(100dvh - 180px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-view,
+  .hero-section.page-view {
+    display: none;
+  }
+
+  .page-view.active {
+    display: block;
+    flex: 1;
+    animation: pageFadeIn 0.26s ease;
+  }
+
+  .hero-section.page-view.active {
+    display: flex;
   }
 
   .section,
