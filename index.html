@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <!-- Apple HIG Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=dock4">
+  <link rel="stylesheet" href="styles.css?v=prism2">
 </head>
 <body>
   <!-- Apple Subtle Ambient Glow Lights -->
@@ -271,6 +271,21 @@
         <p class="section-subtitle">Web apps, ML research, and coding projects I've built.</p>
       </div>
 
+      <!-- Mobile Interactive Project Deck Controls (< 768px Only) -->
+      <div class="mobile-projects-bar" id="mobileProjectsBar">
+        <div class="mobile-proj-pills" role="tablist" aria-label="Select Project">
+          <button type="button" class="mobile-proj-pill active" data-proj-idx="0">01 Voice AI</button>
+          <button type="button" class="mobile-proj-pill" data-proj-idx="1">02 MovieGo+</button>
+          <button type="button" class="mobile-proj-pill" data-proj-idx="2">03 Digit CNN</button>
+          <button type="button" class="mobile-proj-pill" data-proj-idx="3">04 BayGrid</button>
+        </div>
+        <div class="mobile-proj-nav">
+          <button type="button" class="mobile-deck-arrow" id="projPrevBtn" aria-label="Previous Project"><i class="fa-solid fa-chevron-left"></i></button>
+          <span class="mobile-deck-counter" id="projCounter">01 / 04</span>
+          <button type="button" class="mobile-deck-arrow" id="projNextBtn" aria-label="Next Project"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
       <!-- Project Cards Stack (Sticky Stacking Project Cards) -->
       <div class="projects-stack" id="projectsStack">
 
@@ -462,90 +477,99 @@
         <p class="section-subtitle">Languages, frameworks, and tools I use regularly.</p>
       </div>
 
+      <!-- Mobile Skill Category Filter Pills (< 768px Only) -->
+      <div class="mobile-skills-filter" id="mobileSkillsFilter" role="tablist" aria-label="Filter Skills">
+        <button type="button" class="mobile-skill-tab active" data-skill-cat="all">All</button>
+        <button type="button" class="mobile-skill-tab" data-skill-cat="lang">Languages</button>
+        <button type="button" class="mobile-skill-tab" data-skill-cat="web">Web</button>
+        <button type="button" class="mobile-skill-tab" data-skill-cat="ai">AI &amp; ML</button>
+        <button type="button" class="mobile-skill-tab" data-skill-cat="ops">Data &amp; Ops</button>
+      </div>
+
       <!-- Dual Infinite Marquee Strips -->
       <div class="skills-marquee-wrapper reveal">
         <!-- Row 1: Leftward Scroll -->
         <div class="skills-marquee-track">
           <!-- Set 1 -->
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="lang ai">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="skill-box-img">
             <span class="skill-box-name">Python</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="lang">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" class="skill-box-img">
             <span class="skill-box-name">C++ (OOP)</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="lang">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" class="skill-box-img">
             <span class="skill-box-name">C</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="lang web">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="skill-box-img">
             <span class="skill-box-name">JavaScript</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="web">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React.js" class="skill-box-img">
             <span class="skill-box-name">React.js</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="web">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" class="skill-box-img">
             <span class="skill-box-name">HTML5</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="web">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" class="skill-box-img">
             <span class="skill-box-name">CSS3</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="web">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" class="skill-box-img">
             <span class="skill-box-name">Node.js</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="ops">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="skill-box-img">
             <span class="skill-box-name">Git</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="ops">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" class="skill-box-img">
             <span class="skill-box-name">GitHub</span>
           </div>
 
           <!-- Set 2 (Duplicated for seamless loop) -->
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="skill-box-img">
             <span class="skill-box-name">Python</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" class="skill-box-img">
             <span class="skill-box-name">C++ (OOP)</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" class="skill-box-img">
             <span class="skill-box-name">C</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="skill-box-img">
             <span class="skill-box-name">JavaScript</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React.js" class="skill-box-img">
             <span class="skill-box-name">React.js</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" class="skill-box-img">
             <span class="skill-box-name">HTML5</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" class="skill-box-img">
             <span class="skill-box-name">CSS3</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" class="skill-box-img">
             <span class="skill-box-name">Node.js</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="skill-box-img">
             <span class="skill-box-name">Git</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" class="skill-box-img">
             <span class="skill-box-name">GitHub</span>
           </div>
@@ -554,85 +578,85 @@
         <!-- Row 2: Rightward Scroll -->
         <div class="skills-marquee-track reverse">
           <!-- Set 1 -->
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="ai">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" alt="PyTorch" class="skill-box-img">
             <span class="skill-box-name">PyTorch</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="ai">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" alt="TensorFlow" class="skill-box-img">
             <span class="skill-box-name">TensorFlow</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="ai">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg" alt="Scikit-Learn" class="skill-box-img">
             <span class="skill-box-name">Scikit-Learn</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="ops">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" class="skill-box-img">
             <span class="skill-box-name">MongoDB</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="ops">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" class="skill-box-img">
             <span class="skill-box-name">SQL / DBMS</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="ops">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" class="skill-box-img">
             <span class="skill-box-name">PostgreSQL</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="ops">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" class="skill-box-img">
             <span class="skill-box-name">Docker</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="ops">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux" class="skill-box-img">
             <span class="skill-box-name">Linux</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="web ops">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" alt="Vercel" class="skill-box-img">
             <span class="skill-box-name">Vercel</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card" data-skill-cat="ops">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code" class="skill-box-img">
             <span class="skill-box-name">VS Code</span>
           </div>
 
           <!-- Set 2 (Duplicated for seamless loop) -->
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" alt="PyTorch" class="skill-box-img">
             <span class="skill-box-name">PyTorch</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" alt="TensorFlow" class="skill-box-img">
             <span class="skill-box-name">TensorFlow</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg" alt="Scikit-Learn" class="skill-box-img">
             <span class="skill-box-name">Scikit-Learn</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" class="skill-box-img">
             <span class="skill-box-name">MongoDB</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" class="skill-box-img">
             <span class="skill-box-name">SQL / DBMS</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" class="skill-box-img">
             <span class="skill-box-name">PostgreSQL</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" class="skill-box-img">
             <span class="skill-box-name">Docker</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux" class="skill-box-img">
             <span class="skill-box-name">Linux</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" alt="Vercel" class="skill-box-img">
             <span class="skill-box-name">Vercel</span>
           </div>
-          <div class="skill-box-card">
+          <div class="skill-box-card skill-marquee-clone">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code" class="skill-box-img">
             <span class="skill-box-name">VS Code</span>
           </div>
@@ -711,6 +735,45 @@
           <path class="tree-branch" id="branch-4" data-node="node-4" d="M 600 190 C 700 180 810 152 900 125 C 960 105 1010 85 1055 60" />
           <path class="tree-stem" id="stem-4" d="M 1055 60 C 1085 42 1115 24 1145 0" />
           <circle class="tree-stem-node" id="stem-node-4" cx="1055" cy="60" r="5" />
+        </svg>
+
+        <!-- Dedicated Mobile SVG Yggdrasil Tree Spine + Living Branches (< 768px Only) -->
+        <svg class="yggdrasil-mobile-svg" id="yggdrasilMobileSvg" width="62" height="620" viewBox="0 0 72 800" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="mobileTreeBarkGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#4A2E18" />
+              <stop offset="40%" stop-color="#7B4B27" />
+              <stop offset="75%" stop-color="#9C6638" />
+              <stop offset="100%" stop-color="#30D158" />
+            </linearGradient>
+          </defs>
+          <!-- Earth Roots at Base -->
+          <path class="tree-root mobile-tree-path" d="M 28 730 C 20 755 10 775 2 790" />
+          <path class="tree-root mobile-tree-path" d="M 28 730 C 36 755 48 776 62 790" />
+          <path class="tree-root mobile-tree-path" d="M 26 736 C 24 762 22 780 18 796" />
+          <!-- Organic Trunk Core & Halo -->
+          <path class="tree-trunk-glow" d="M 28 734 C 34 610 18 490 30 370 C 38 250 20 140 28 24" />
+          <path class="tree-trunk-core mobile-tree-path" d="M 28 734 C 34 610 18 490 30 370 C 38 250 20 140 28 24" />
+          <!-- Crown Sprout -->
+          <path class="tree-stem mobile-tree-path" d="M 28 24 C 24 12 16 6 10 4" />
+          <path class="tree-stem mobile-tree-path" d="M 28 24 C 34 12 42 8 48 6" />
+          <circle class="tree-stem-node" cx="28" cy="24" r="4" />
+          <!-- Branch 4 (M.Tech) -->
+          <path class="tree-branch mobile-tree-path" id="m-branch-4" d="M 26 86 C 40 82 52 84 68 88" />
+          <path class="tree-stem mobile-tree-path" id="m-stem-4" d="M 48 84 C 56 84 62 86 68 88" />
+          <circle class="tree-stem-node" id="m-node-4" cx="26" cy="86" r="4" />
+          <!-- Branch 3 (B.Tech) -->
+          <path class="tree-branch mobile-tree-path" id="m-branch-3" d="M 31 280 C 44 276 55 278 68 282" />
+          <path class="tree-stem mobile-tree-path" id="m-stem-3" d="M 48 278 C 56 278 62 280 68 282" />
+          <circle class="tree-stem-node" id="m-node-3" cx="31" cy="280" r="4" />
+          <!-- Branch 2 (Class XII) -->
+          <path class="tree-branch mobile-tree-path" id="m-branch-2" d="M 25 478 C 40 474 53 476 68 480" />
+          <path class="tree-stem mobile-tree-path" id="m-stem-2" d="M 48 476 C 56 476 62 478 68 480" />
+          <circle class="tree-stem-node" id="m-node-2" cx="25" cy="478" r="4" />
+          <!-- Branch 1 (Class X) -->
+          <path class="tree-branch mobile-tree-path" id="m-branch-1" d="M 29 664 C 42 660 54 662 68 666" />
+          <path class="tree-stem mobile-tree-path" id="m-stem-1" d="M 48 662 C 56 662 62 664 68 666" />
+          <circle class="tree-stem-node" id="m-node-1" cx="29" cy="664" r="4" />
         </svg>
 
         <!-- Organic Yggdrasil Leaves Overlay (Branch -> Stem -> Leaf) -->
@@ -859,6 +922,40 @@
         </div>
         <h2 class="section-title">Work &amp; Leadership</h2>
         <p class="section-subtitle"><span class="desktop-copy">Scroll along the flight path and hover any stop to see what I worked on.</span><span class="mobile-copy">Tap any stop below to see what I worked on.</span></p>
+      </div>
+
+      <!-- Mobile Flight Radar Arc + Animated Aircraft (< 768px Only) -->
+      <div class="mobile-flight-radar" id="mobileFlightRadar">
+        <svg class="mobile-flight-svg" id="mobileFlightSvg" viewBox="0 0 340 74" fill="none" preserveAspectRatio="xMidYMid meet">
+          <path class="airport-guide-path" id="mobileFlightGuide" d="M 26 46 C 84 12, 118 58, 170 30 C 222 4, 256 58, 314 26" />
+          <path class="airport-active-trail" id="mobileFlightTrail" d="M 26 46 C 84 12, 118 58, 170 30 C 222 4, 256 58, 314 26" />
+          <g class="airport-beacon active" id="mBeacon1" transform="translate(26, 46)">
+            <circle class="beacon-pulse" r="10" />
+            <circle class="beacon-dot" r="4.5" />
+          </g>
+          <g class="airport-beacon" id="mBeacon2" transform="translate(122, 37)">
+            <circle class="beacon-pulse" r="10" />
+            <circle class="beacon-dot" r="4.5" />
+          </g>
+          <g class="airport-beacon" id="mBeacon3" transform="translate(218, 22)">
+            <circle class="beacon-pulse" r="10" />
+            <circle class="beacon-dot" r="4.5" />
+          </g>
+          <g class="airport-beacon" id="mBeacon4" transform="translate(314, 26)">
+            <circle class="beacon-pulse current-dest-pulse" r="12" />
+            <circle class="beacon-dot current-dest-dot" r="5.5" />
+          </g>
+          <g class="airport-aircraft" id="mobileAircraft" transform="translate(26, 46)">
+            <circle cx="0" cy="0" r="12" class="aircraft-halo" />
+            <path d="M 11 0 L -3 -8 L -1.5 -2.5 L -8 -1.5 L -9.5 -4 L -11 -4 L -10 0 L -11 4 L -9.5 4 L -8 1.5 L -1.5 2.5 L -3 8 Z" class="aircraft-shape" />
+          </g>
+        </svg>
+        <div class="mobile-flight-stops">
+          <button type="button" class="m-flight-chip active" data-gate-idx="0">Infosys</button>
+          <button type="button" class="m-flight-chip" data-gate-idx="1">TA Goa</button>
+          <button type="button" class="m-flight-chip" data-gate-idx="2">PC Goa</button>
+          <button type="button" class="m-flight-chip" data-gate-idx="3">Amazon ML</button>
+        </div>
       </div>
 
       <!-- Main Airport Stage (Curved Runway & 4 Career Stops) -->
@@ -1081,7 +1178,18 @@
         <div class="cards-table-surface">
           <!-- Ambient Table Lighting Vignette -->
           <div class="table-ambient-spotlight"></div>
-          <div class="mobile-cards-hint"><i class="fa-solid fa-hand-pointer"></i> Tap any card to expand details</div>
+          <div class="mobile-cards-hint"><i class="fa-solid fa-hand-pointer"></i> Tap any card or swipe deck</div>
+          <div class="mobile-cards-controls" id="mobileCardsControls">
+            <button type="button" class="mobile-deck-arrow" id="cardPrevBtn" aria-label="Previous Achievement Card"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="mobile-card-pills" role="tablist" aria-label="Select Achievement Card">
+              <button type="button" class="mobile-card-pill" data-card-idx="0">GATE</button>
+              <button type="button" class="mobile-card-pill" data-card-idx="1">AMZ</button>
+              <button type="button" class="mobile-card-pill active" data-card-idx="2">NCC</button>
+              <button type="button" class="mobile-card-pill" data-card-idx="3">LC</button>
+              <button type="button" class="mobile-card-pill" data-card-idx="4">INFY</button>
+            </div>
+            <button type="button" class="mobile-deck-arrow" id="cardNextBtn" aria-label="Next Achievement Card"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
           
           <div class="cards-fan-spread" id="cardsFanSpread">
             
@@ -1446,6 +1554,6 @@
   </div>
 
   <!-- Vanilla JavaScript App Logic -->
-  <script src="app.js?v=dock3"></script>
+  <script src="app.js?v=prism1"></script>
 </body>
 </html>

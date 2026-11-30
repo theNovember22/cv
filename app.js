@@ -11,8 +11,10 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  let refreshIdentityVeil = null;
   let refreshEducationTree = null;
   let refreshExperienceRunway = null;
+  let refreshAchievementsDeck = null;
 
   // ==========================================
   // 1. Toast Notification System
@@ -174,6 +176,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updatePhotoScrollReveal() {
     if (!photoContainer || !photoVeil) return;
+    if (window.innerWidth < 768) {
+      photoVeil.style.transition = "opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), backdrop-filter 0.75s ease";
+      photoVeil.style.opacity = "0";
+      photoVeil.style.backdropFilter = "blur(0px)";
+      photoVeil.style.webkitBackdropFilter = "blur(0px)";
+      photoVeil.classList.add("revealed");
+      if (photoImg) photoImg.style.transform = "scale(1) translateY(0px)";
+      return;
+    }
+
     const rect = photoContainer.getBoundingClientRect();
     const windowHeight = window.innerHeight;
 
@@ -204,6 +216,20 @@ document.addEventListener("DOMContentLoaded", () => {
       photoVeil.classList.remove("revealed");
     }
   }
+
+  refreshIdentityVeil = () => {
+    if (!photoVeil) return;
+    if (window.innerWidth < 768) {
+      photoVeil.style.opacity = "0.85";
+      photoVeil.style.backdropFilter = "blur(18px)";
+      photoVeil.style.webkitBackdropFilter = "blur(18px)";
+      requestAnimationFrame(() => {
+        setTimeout(updatePhotoScrollReveal, 60);
+      });
+    } else {
+      updatePhotoScrollReveal();
+    }
+  };
 
   window.addEventListener("scroll", updatePhotoScrollReveal, { passive: true });
   updatePhotoScrollReveal();
@@ -300,31 +326,47 @@ document.addEventListener("DOMContentLoaded", () => {
     treeScrollObserver.observe(treeSection);
   }
   refreshEducationTree = () => {
+    treeDrawn = false;
     triggerTreeAnimation();
   };
 
-  // B. Interactive Branch, Stem & Leaf Focus on Hover
+  // B. Interactive Branch, Stem & Leaf Focus (Desktop Hover + Mobile Tap)
   yggdrasilLeafWrappers.forEach((wrapper) => {
     const nodeKey = wrapper.getAttribute("data-node");
     const num = nodeKey ? nodeKey.replace("node-", "") : "";
     const branch = document.getElementById("branch-" + num);
     const stem = document.getElementById("stem-" + num);
     const stemNode = document.getElementById("stem-node-" + num);
+    const mBranch = document.getElementById("m-branch-" + num);
+    const mStem = document.getElementById("m-stem-" + num);
+    const mNode = document.getElementById("m-node-" + num);
 
-    wrapper.addEventListener("mouseenter", () => {
-      if (yggdrasilStage) yggdrasilStage.classList.add("has-hover");
-      wrapper.classList.add("hovered");
-      if (branch) branch.classList.add("active-branch");
-      if (stem) stem.classList.add("active-stem");
-      if (stemNode) stemNode.classList.add("active-stem-node");
-    });
+    function setLeafHighlight(active) {
+      if (yggdrasilStage) yggdrasilStage.classList.toggle("has-hover", active);
+      wrapper.classList.toggle("hovered", active);
+      if (branch) branch.classList.toggle("active-branch", active);
+      if (stem) stem.classList.toggle("active-stem", active);
+      if (stemNode) stemNode.classList.toggle("active-stem-node", active);
+      if (mBranch) mBranch.classList.toggle("active-branch", active);
+      if (mStem) mStem.classList.toggle("active-stem", active);
+      if (mNode) mNode.classList.toggle("active-stem-node", active);
+    }
 
-    wrapper.addEventListener("mouseleave", () => {
-      if (yggdrasilStage) yggdrasilStage.classList.remove("has-hover");
-      wrapper.classList.remove("hovered");
-      if (branch) branch.classList.remove("active-branch");
-      if (stem) stem.classList.remove("active-stem");
-      if (stemNode) stemNode.classList.remove("active-stem-node");
+    wrapper.addEventListener("mouseenter", () => setLeafHighlight(true));
+    wrapper.addEventListener("mouseleave", () => setLeafHighlight(false));
+    wrapper.addEventListener("click", () => {
+      if (window.innerWidth < 768) {
+        const wasHovered = wrapper.classList.contains("hovered");
+        yggdrasilLeafWrappers.forEach((w) => {
+          const n = (w.getAttribute("data-node") || "").replace("node-", "");
+          w.classList.remove("hovered");
+          document.getElementById("m-branch-" + n)?.classList.remove("active-branch");
+          document.getElementById("m-stem-" + n)?.classList.remove("active-stem");
+          document.getElementById("m-node-" + n)?.classList.remove("active-stem-node");
+        });
+        if (yggdrasilStage) yggdrasilStage.classList.remove("has-hover");
+        if (!wasHovered) setLeafHighlight(true);
+      }
     });
   });
 
@@ -545,11 +587,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     requestAnimationFrame(() => {
+      if (routeId === "identity" && typeof refreshIdentityVeil === "function") {
+        refreshIdentityVeil();
+      }
       if (routeId === "education" && typeof refreshEducationTree === "function") {
         refreshEducationTree();
       }
       if (routeId === "experience" && typeof refreshExperienceRunway === "function") {
         refreshExperienceRunway();
+      }
+      if (routeId === "achievements" && typeof refreshAchievementsDeck === "function") {
+        refreshAchievementsDeck();
       }
     });
   }
@@ -915,40 +963,240 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 16. Playing Cards Mobile Tap Controller
+  // 16. Mobile Interactive Decks: Projects, Skills Filter, Flight Radar & Fanned Playing Cards
   // ==========================================
-  const playingCards = document.querySelectorAll(".playing-card");
-  const featuredNccCard = document.querySelector(".featured-ncc-card");
 
-  function syncPlayingCardsMobileDefault() {
-    if (window.innerWidth <= 768 && featuredNccCard && !document.querySelector(".playing-card.card-lifted")) {
-      featuredNccCard.classList.add("card-lifted");
-    } else if (window.innerWidth > 768 && !window.matchMedia("(hover: none)").matches) {
-      playingCards.forEach((c) => c.classList.remove("card-lifted"));
+  // A. Mobile Featured Projects Deck Switcher
+  const projectCards = Array.from(document.querySelectorAll("#projectsStack .sticky-card"));
+  const projPills = Array.from(document.querySelectorAll(".mobile-proj-pill"));
+  const projPrevBtn = document.getElementById("projPrevBtn");
+  const projNextBtn = document.getElementById("projNextBtn");
+  const projCounter = document.getElementById("projCounter");
+  const projectsStackEl = document.getElementById("projectsStack");
+  let activeProjIdx = 0;
+
+  function setActiveMobileProject(nextIdx) {
+    if (!projectCards.length) return;
+    activeProjIdx = ((nextIdx % projectCards.length) + projectCards.length) % projectCards.length;
+    projectCards.forEach((card, i) => {
+      card.classList.toggle("is-active-mobile-proj", i === activeProjIdx);
+    });
+    projPills.forEach((pill, i) => {
+      pill.classList.toggle("active", i === activeProjIdx);
+    });
+    if (projCounter) {
+      projCounter.textContent = `0${activeProjIdx + 1} / 0${projectCards.length}`;
     }
   }
 
-  playingCards.forEach((card) => {
+  projPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      setActiveMobileProject(Number(pill.getAttribute("data-proj-idx") || 0));
+    });
+  });
+  if (projPrevBtn) projPrevBtn.addEventListener("click", () => setActiveMobileProject(activeProjIdx - 1));
+  if (projNextBtn) projNextBtn.addEventListener("click", () => setActiveMobileProject(activeProjIdx + 1));
+
+  if (projectsStackEl) {
+    let projTouchStartX = 0;
+    projectsStackEl.addEventListener("touchstart", (e) => {
+      projTouchStartX = e.changedTouches[0]?.clientX || 0;
+    }, { passive: true });
+    projectsStackEl.addEventListener("touchend", (e) => {
+      if (window.innerWidth >= 768) return;
+      const dx = (e.changedTouches[0]?.clientX || 0) - projTouchStartX;
+      if (Math.abs(dx) > 48) {
+        setActiveMobileProject(dx < 0 ? activeProjIdx + 1 : activeProjIdx - 1);
+      }
+    }, { passive: true });
+  }
+  setActiveMobileProject(0);
+
+  // B. Mobile Skills Filter
+  const mobileSkillTabs = Array.from(document.querySelectorAll(".mobile-skill-tab"));
+  const uniqueSkillCards = Array.from(document.querySelectorAll(".skill-box-card:not(.skill-marquee-clone)"));
+
+  mobileSkillTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const cat = tab.getAttribute("data-skill-cat") || "all";
+      mobileSkillTabs.forEach((t) => t.classList.toggle("active", t === tab));
+      uniqueSkillCards.forEach((card) => {
+        const cats = (card.getAttribute("data-skill-cat") || "").split(/\s+/);
+        const match = cat === "all" || cats.includes(cat);
+        card.classList.toggle("mobile-skill-hidden", !match);
+      });
+    });
+  });
+
+  // C. Mobile Flight Radar Arc + Animated Aircraft
+  const mobileFlightGuide = document.getElementById("mobileFlightGuide");
+  const mobileFlightTrail = document.getElementById("mobileFlightTrail");
+  const mobileAircraft = document.getElementById("mobileAircraft");
+  const mobileFlightBeacons = [
+    document.getElementById("mBeacon1"),
+    document.getElementById("mBeacon2"),
+    document.getElementById("mBeacon3"),
+    document.getElementById("mBeacon4")
+  ];
+  const mobileFlightChips = Array.from(document.querySelectorAll(".m-flight-chip"));
+  const mobileAirportTerms = [
+    document.getElementById("airport-term-1"),
+    document.getElementById("airport-term-2"),
+    document.getElementById("airport-term-3"),
+    document.getElementById("airport-term-4")
+  ];
+  const MOBILE_GATE_RATIOS = [0.02, 0.34, 0.67, 0.99];
+  let activeMobileGate = 0;
+
+  function selectMobileFlightGate(gateIdx, openTerminal = true) {
+    activeMobileGate = Math.max(0, Math.min(3, gateIdx));
+    if (mobileFlightGuide && mobileFlightTrail && mobileAircraft) {
+      try {
+        const len = mobileFlightGuide.getTotalLength();
+        const ratio = MOBILE_GATE_RATIOS[activeMobileGate];
+        const drawLen = len * ratio;
+        mobileFlightTrail.style.strokeDasharray = `${len} ${len}`;
+        mobileFlightTrail.style.strokeDashoffset = `${Math.max(0, len - drawLen)}`;
+        const pt = mobileFlightGuide.getPointAtLength(drawLen);
+        const ahead = mobileFlightGuide.getPointAtLength(Math.min(len, drawLen + 2));
+        const deg = Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * (180 / Math.PI);
+        mobileAircraft.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${deg.toFixed(1)})`);
+      } catch (err) {
+        // Ignore SVG measurement errors while hidden
+      }
+    }
+
+    mobileFlightBeacons.forEach((b, i) => {
+      if (!b) return;
+      b.classList.toggle("active", i === activeMobileGate);
+      b.classList.toggle("passed", i <= activeMobileGate);
+    });
+    mobileFlightChips.forEach((chip, i) => {
+      chip.classList.toggle("active", i === activeMobileGate);
+    });
+    if (openTerminal) {
+      mobileAirportTerms.forEach((card, i) => {
+        if (!card) return;
+        card.classList.toggle("terminal-open", i === activeMobileGate);
+        card.classList.toggle("active-dest", i === activeMobileGate);
+      });
+    }
+  }
+
+  mobileFlightChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      selectMobileFlightGate(Number(chip.getAttribute("data-gate-idx") || 0), true);
+    });
+  });
+  mobileAirportTerms.forEach((card, i) => {
+    if (!card) return;
+    card.addEventListener("click", () => {
+      if (window.innerWidth < 768) {
+        selectMobileFlightGate(i, false);
+      }
+    });
+  });
+
+  const prevRefreshExp = refreshExperienceRunway;
+  refreshExperienceRunway = () => {
+    if (typeof prevRefreshExp === "function") prevRefreshExp();
+    if (window.innerWidth < 768) {
+      selectMobileFlightGate(activeMobileGate, true);
+    }
+  };
+  selectMobileFlightGate(0, true);
+
+  // D. Playing Cards Interactive Fanned Deck on Mobile (< 768px)
+  const playingCards = Array.from(document.querySelectorAll(".playing-card"));
+  const cardsFanSpread = document.getElementById("cardsFanSpread");
+  const mobileCardPills = Array.from(document.querySelectorAll(".mobile-card-pill"));
+  const cardPrevBtn = document.getElementById("cardPrevBtn");
+  const cardNextBtn = document.getElementById("cardNextBtn");
+  let activeMobileCardIdx = 2; // Start centered on NCC 'C' Certificate
+
+  function renderMobilePlayingCardDeck() {
+    if (window.innerWidth >= 768) {
+      playingCards.forEach((c) => {
+        c.classList.remove("m-deck-active", "m-deck-p1", "m-deck-m1", "m-deck-p2", "m-deck-m2");
+      });
+      return;
+    }
+
+    const n = playingCards.length;
+    playingCards.forEach((card, idx) => {
+      card.classList.remove("m-deck-active", "m-deck-p1", "m-deck-m1", "m-deck-p2", "m-deck-m2", "card-lifted");
+      let diff = idx - activeMobileCardIdx;
+      if (diff > n / 2) diff -= n;
+      if (diff < -n / 2) diff += n;
+      if (diff === 0) {
+        card.classList.add("m-deck-active", "card-lifted");
+      } else if (diff === 1) {
+        card.classList.add("m-deck-p1");
+      } else if (diff === -1) {
+        card.classList.add("m-deck-m1");
+      } else if (diff >= 2) {
+        card.classList.add("m-deck-p2");
+      } else {
+        card.classList.add("m-deck-m2");
+      }
+    });
+
+    mobileCardPills.forEach((pill, i) => {
+      pill.classList.toggle("active", i === activeMobileCardIdx);
+    });
+  }
+
+  function setMobilePlayingCard(nextIdx) {
+    if (!playingCards.length) return;
+    activeMobileCardIdx = ((nextIdx % playingCards.length) + playingCards.length) % playingCards.length;
+    renderMobilePlayingCardDeck();
+  }
+
+  refreshAchievementsDeck = renderMobilePlayingCardDeck;
+
+  mobileCardPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      setMobilePlayingCard(Number(pill.getAttribute("data-card-idx") || 0));
+    });
+  });
+  if (cardPrevBtn) cardPrevBtn.addEventListener("click", () => setMobilePlayingCard(activeMobileCardIdx - 1));
+  if (cardNextBtn) cardNextBtn.addEventListener("click", () => setMobilePlayingCard(activeMobileCardIdx + 1));
+
+  if (cardsFanSpread) {
+    let cardTouchStartX = 0;
+    cardsFanSpread.addEventListener("touchstart", (e) => {
+      cardTouchStartX = e.changedTouches[0]?.clientX || 0;
+    }, { passive: true });
+    cardsFanSpread.addEventListener("touchend", (e) => {
+      if (window.innerWidth >= 768) return;
+      const dx = (e.changedTouches[0]?.clientX || 0) - cardTouchStartX;
+      if (Math.abs(dx) > 40) {
+        setMobilePlayingCard(dx < 0 ? activeMobileCardIdx + 1 : activeMobileCardIdx - 1);
+      }
+    }, { passive: true });
+  }
+
+  playingCards.forEach((card, idx) => {
     card.addEventListener("click", (e) => {
       if (e.target.closest("a")) return;
-      if (window.innerWidth <= 768 || window.matchMedia("(hover: none)").matches) {
+      if (window.innerWidth < 768) {
+        setMobilePlayingCard(idx);
+      } else if (window.matchMedia("(hover: none)").matches) {
         const isLifted = card.classList.contains("card-lifted");
         playingCards.forEach((c) => c.classList.remove("card-lifted"));
-        if (!isLifted) {
-          card.classList.add("card-lifted");
-        }
+        if (!isLifted) card.classList.add("card-lifted");
       }
     });
   });
 
   document.addEventListener("click", (e) => {
-    if (!e.target.closest(".playing-card") && window.matchMedia("(hover: none)").matches && window.innerWidth > 768) {
+    if (!e.target.closest(".playing-card") && window.matchMedia("(hover: none)").matches && window.innerWidth >= 768) {
       playingCards.forEach((c) => c.classList.remove("card-lifted"));
     }
   });
 
-  window.addEventListener("resize", syncPlayingCardsMobileDefault, { passive: true });
-  syncPlayingCardsMobileDefault();
+  window.addEventListener("resize", renderMobilePlayingCardDeck, { passive: true });
+  renderMobilePlayingCardDeck();
 
   syncViewportMode();
   if (!isMobileViewport() && window.location.hash) {
