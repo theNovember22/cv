@@ -3666,12 +3666,12 @@ body.light-theme .btn-write-cta.active {
 
 
 /* ==========================================================================
-   Footer
+   Footer (Minimal Persistent Bar on All Pages)
    ========================================================================== */
 .footer {
-  padding: 50px 0 36px;
+  padding: 20px 0;
   border-top: 1px solid var(--border-subtle);
-  background: var(--bg-deep);
+  background: transparent;
   position: relative;
   z-index: 10;
 }
@@ -3681,12 +3681,12 @@ body.light-theme .btn-write-cta.active {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 12px 20px;
 }
 
 .footer-copy {
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.84rem;
 }
 
 .footer-copy strong {
@@ -3696,12 +3696,13 @@ body.light-theme .btn-write-cta.active {
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 }
 
 .footer-links a {
   color: var(--text-secondary);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
+  font-weight: 500;
 }
 
 .footer-links a:hover {
@@ -3750,6 +3751,8 @@ body.light-theme .btn-write-cta.active {
   bottom: 30px;
   left: 50%;
   transform: translateX(-50%) translateY(100px);
+  width: max-content;
+  max-width: calc(100vw - 32px);
   padding: 14px 24px;
   background: var(--bg-surface-elevated);
   backdrop-filter: var(--blur-header);
@@ -3930,34 +3933,6 @@ body.light-theme .btn-write-cta.active {
     max-width: 100% !important;
     transform: none !important;
     border-radius: 20px !important;
-  }
-
-  .nav-menu {
-    position: absolute;
-    top: calc(100% + 12px);
-    left: 16px;
-    right: 16px;
-    background: var(--bg-surface-elevated);
-    backdrop-filter: var(--blur-glass);
-    border: 1px solid var(--border-glass);
-    border-radius: var(--radius-xl);
-    padding: 18px;
-    flex-direction: column;
-    align-items: stretch;
-    box-shadow: var(--shadow-lg);
-    display: none;
-  }
-
-  .nav-menu.open {
-    display: flex;
-  }
-
-  .mobile-menu-btn {
-    display: grid;
-  }
-
-  .btn-header-resume {
-    display: none;
   }
 
   .timeline-container::before {
@@ -4635,24 +4610,6 @@ body.light-theme .mobile-menu-btn {
   background: rgba(0, 0, 0, 0.05);
   border-color: rgba(0, 0, 0, 0.12);
   color: #111113;
-}
-
-@media (max-width: 1024px) {
-  .nav-menu {
-    background: #0D1018 !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
-    box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.24), 0 24px 60px rgba(0, 0, 0, 0.82) !important;
-  }
-
-  body.light-theme .nav-menu {
-    background: #F4F6FA !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: 1px solid rgba(255, 255, 255, 0.96) !important;
-    box-shadow: inset 0 1.5px 2px #FFFFFF, 0 0 0 0.75px rgba(0, 0, 0, 0.14), 0 22px 54px rgba(0, 0, 0, 0.18) !important;
-  }
 }
 
 /* 3. Hero Section in Light Mode */
@@ -5561,77 +5518,9 @@ body.light-theme .terminal-chip {
     display: inline;
   }
 
-  /* Fix navbar clipping mobile dropdown menu */
-  .navbar {
-    overflow: visible !important;
-    padding: 8px 16px;
-  }
-
-  .mobile-menu-btn,
   .theme-toggle-btn {
-    min-width: 44px;
-    min-height: 44px;
-  }
-
-  .nav-menu {
-    display: flex !important;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
-    right: 0;
-    padding: 14px;
-    border-radius: 24px;
-    z-index: 1001;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(-10px) scale(0.98);
-    transform-origin: top center;
-    transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.24s ease;
-  }
-
-  .nav-menu.open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0) scale(1);
-  }
-
-  .nav-menu .nav-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 44px;
-    padding: 10px 14px;
-    font-size: 0.96rem;
-    border-radius: 14px;
-  }
-
-  .nav-menu .nav-link::after {
-    display: none;
-  }
-
-  .mobile-only-nav-item {
-    display: block;
-    margin-top: 6px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .nav-link-resume {
-    justify-content: center !important;
-    gap: 8px;
-    background: var(--apple-blue) !important;
-    color: #FFFFFF !important;
-    font-weight: 700 !important;
-  }
-
-  body.light-theme .nav-link-resume {
-    background: #111113 !important;
-    color: #FFFFFF !important;
+    min-width: 40px;
+    min-height: 40px;
   }
 
   /* Grid overflow containment on tablet/mobile */
@@ -6321,5 +6210,460 @@ body.light-theme .terminal-chip {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Multipage View Architecture, iPad Upper Navbar & Mobile Liquid Glass Dock
+   ========================================================================== */
+.multipage-shell {
+  min-height: calc(100dvh - 148px);
+  display: flex;
+  flex-direction: column;
+}
+
+.page-view {
+  display: none;
+  width: 100%;
+}
+
+.page-view.active {
+  display: block;
+  flex: 1;
+  animation: pageFadeIn 0.26s ease;
+}
+
+.hero-section.page-view.active {
+  display: flex;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Hide mobile bottom dock on Laptop & iPad (>= 768px) */
+.mobile-dock-wrap {
+  display: none;
+}
+
+/* iPad / Tablet Upper Navigation Bar (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .header-wrapper {
+    padding: 0 12px;
+  }
+
+  .navbar {
+    padding: 7px 12px;
+    gap: 6px;
+  }
+
+  .brand {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-role {
+    display: none;
+  }
+
+  .nav-menu {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+
+  .nav-link,
+  body:not(.light-theme) .nav-link,
+  body.light-theme .nav-link {
+    padding: 5px 8px;
+    font-size: 0.77rem;
+    white-space: nowrap;
+  }
+
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .btn-header-resume {
+    display: inline-flex;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .theme-toggle-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+  }
+
+  .hero-section {
+    padding: 40px 0 56px;
+  }
+}
+
+/* Show full name beside <BB/> only above 920px so 768px iPad portrait stays single-row */
+@media (min-width: 768px) and (max-width: 920px) {
+  .brand-text {
+    display: none;
+  }
+
+  .nav-link,
+  body:not(.light-theme) .nav-link,
+  body.light-theme .nav-link {
+    padding: 5px 7px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Mobile Phone Navigation: Compact Top Utility Pill + Floating Liquid Glass Dock (< 768px) */
+@media (max-width: 767.98px) {
+  .header-wrapper {
+    top: max(10px, env(safe-area-inset-top, 10px));
+    padding: 0 12px;
+  }
+
+  .navbar {
+    padding: 7px 12px;
+  }
+
+  .nav-menu {
+    display: none !important;
+  }
+
+  .brand-role {
+    display: none;
+  }
+
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-name {
+    font-size: 0.92rem;
+  }
+
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-header-resume {
+    display: inline-flex;
+    padding: 6px 12px;
+    min-height: 36px;
+    font-size: 0.76rem;
+    gap: 5px;
+  }
+
+  .theme-toggle-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .multipage-shell {
+    min-height: calc(100dvh - 180px);
+  }
+
+  .section,
+  .yggdrasil-section,
+  .achievements-table-section,
+  .contact-desk-section,
+  .airport-section {
+    padding-top: 26px;
+    padding-bottom: 34px;
+  }
+
+  .hero-section {
+    padding-top: 22px;
+    padding-bottom: 30px;
+  }
+
+  /* Minimal Footer cleared cleanly above the Fixed Mobile Dock */
+  .footer {
+    padding: 18px 0 calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+  }
+
+  .footer-links a {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8rem;
+  }
+
+  /* Hide Back to Top on mobile multipage views (Dock Home/scroll takes precedence cleanly) */
+  .back-to-top {
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Dynamic Island style Toast below compact top header so it never overlaps Dock/Popover */
+  .apple-toast {
+    top: calc(70px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    transform: translateX(-50%) translateY(-20px);
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    gap: 8px;
+    white-space: nowrap;
+    z-index: 1200;
+  }
+
+  .apple-toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Floating macOS / iOS Liquid Glass Bottom Dock */
+  .mobile-dock-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom, 10px));
+    z-index: 1050;
+    pointer-events: none;
+  }
+
+  .mobile-dock {
+    pointer-events: auto;
+    width: min(460px, 100%);
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    gap: 2px;
+    padding: 6px 6px;
+    border-radius: 26px;
+    background: rgba(16, 20, 29, 0.78);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.48),
+      inset 0 1px 1px rgba(255, 255, 255, 0.24);
+  }
+
+  .dock-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 50px;
+    padding: 5px 2px 6px;
+    border-radius: 18px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(235, 235, 245, 0.68);
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dock-item:active {
+    transform: scale(0.92);
+  }
+
+  .dock-icon {
+    font-size: 1rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+  }
+
+  .dock-label {
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .dock-item.active,
+  .dock-more-btn.open {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);
+  }
+
+  .dock-item.active::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--apple-cyan, #64D2FF);
+    box-shadow: 0 0 6px var(--apple-cyan, #64D2FF);
+  }
+
+  /* Launchpad "More" Popover Shelf Above Dock */
+  .dock-more-popover {
+    pointer-events: none;
+    width: min(360px, 100%);
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 24px;
+    background: rgba(16, 20, 29, 0.90);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    box-shadow:
+      0 22px 54px rgba(0, 0, 0, 0.56),
+      inset 0 1px 1px rgba(255, 255, 255, 0.26);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px) scale(0.96);
+    transform-origin: bottom center;
+    transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s ease;
+  }
+
+  .dock-more-popover.open {
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  .dock-more-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .dock-more-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #F5F5F7;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .dock-more-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.10);
+    font-size: 0.88rem;
+    flex-shrink: 0;
+  }
+
+  .dock-more-item.active {
+    background: rgba(10, 132, 255, 0.24);
+    border-color: rgba(100, 210, 255, 0.50);
+    color: #FFFFFF;
+  }
+
+  .dock-more-resume .dock-more-icon {
+    background: rgba(48, 209, 88, 0.18);
+    color: #30D158;
+  }
+
+  /* macOS Tahoe Smoked Crystal Light Mode for Dock & More Shelf */
+  body.light-theme .mobile-dock {
+    background: rgba(235, 238, 245, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    box-shadow:
+      0 18px 42px rgba(15, 23, 42, 0.16),
+      0 0 0 0.75px rgba(0, 0, 0, 0.12),
+      inset 0 1.5px 1.5px #FFFFFF;
+  }
+
+  body.light-theme .dock-item {
+    color: #52525B;
+  }
+
+  body.light-theme .dock-item.active,
+  body.light-theme .dock-more-btn.open {
+    color: #111113;
+    background: rgba(255, 255, 255, 0.78);
+    border-color: rgba(255, 255, 255, 0.96);
+    box-shadow:
+      inset 0 1px 1px #FFFFFF,
+      0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  body.light-theme .dock-item.active::after {
+    background: #007AFF;
+    box-shadow: 0 0 6px rgba(0, 122, 255, 0.55);
+  }
+
+  body.light-theme .dock-more-popover {
+    background: rgba(244, 246, 250, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      0 20px 48px rgba(15, 23, 42, 0.18),
+      0 0 0 0.75px rgba(0, 0, 0, 0.12),
+      inset 0 1.5px 2px #FFFFFF;
+  }
+
+  body.light-theme .dock-more-item {
+    background: rgba(145, 151, 164, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    color: #18181B;
+  }
+
+  body.light-theme .dock-more-icon {
+    background: rgba(255, 255, 255, 0.85);
+    color: #18181B;
+  }
+
+  body.light-theme .dock-more-item.active {
+    background: rgba(0, 122, 255, 0.14);
+    border-color: rgba(0, 122, 255, 0.35);
+    color: #0055D4;
+  }
+
+  body.light-theme .dock-more-resume .dock-more-icon {
+    background: rgba(4, 120, 87, 0.14);
+    color: #047857;
   }
 }

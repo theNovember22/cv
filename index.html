@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <!-- Apple HIG Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=logo1">
+  <link rel="stylesheet" href="styles.css?v=dock2">
 </head>
 <body>
   <!-- Apple Subtle Ambient Glow Lights -->
@@ -52,6 +52,7 @@
       </a>
 
       <ul class="nav-menu" id="navMenu">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
         <li><a href="#identity" class="nav-link">Identity</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
@@ -59,12 +60,6 @@
         <li><a href="#experience" class="nav-link">Experience</a></li>
         <li><a href="#achievements" class="nav-link">Honors</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
-        <li class="mobile-only-nav-item">
-          <a href="Battula_Bhargav_Resume.pdf" target="_blank" download class="nav-link nav-link-resume">
-            <i class="fa-solid fa-file-arrow-down"></i>
-            <span>Download Resume</span>
-          </a>
-        </li>
       </ul>
 
       <div class="nav-controls">
@@ -75,15 +70,13 @@
         <button class="theme-toggle-btn" id="themeToggle" type="button" aria-label="Toggle Apple Color Scheme">
           <i class="fa-solid fa-sun" id="themeIcon"></i>
         </button>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navMenu">
-          <i class="fa-solid fa-bars"></i>
-        </button>
       </div>
     </nav>
   </header>
 
+  <main class="multipage-shell" id="multipageShell">
   <!-- Hero Section (Bespoke Developer Code Window Layout) -->
-  <section class="hero-section" id="hero">
+  <section class="hero-section page-view active" id="hero">
     <div class="container">
       <div class="hero-grid">
         <!-- Left Hero Content -->
@@ -195,7 +188,7 @@
   <!-- ========================================================================
        2. Digital Identity & Cinematic Photo Reveal ("HIRE ME" Interactive Experience)
        ======================================================================== -->
-  <section class="section" id="identity">
+  <section class="section page-view" id="identity">
     <div id="about" style="position: absolute; top: -100px;"></div>
     <div class="container">
       <div class="section-header-center reveal">
@@ -270,7 +263,7 @@
     </div>
   </section>
 
-<section class="section" id="projects">
+<section class="section page-view" id="projects">
     <div class="container">
       <div class="section-header-center reveal">
         <div class="section-pill">&lt; Projects &gt;</div>
@@ -461,7 +454,7 @@
     </div>
   </section>
 
-<section class="section" id="skills">
+<section class="section page-view" id="skills">
     <div class="container">
       <div class="section-header-center reveal">
         <div class="section-pill">&lt; Skills &gt;</div>
@@ -651,7 +644,7 @@
   <!-- ========================================================================
        5. Education Section — Yggdrasil Tree of Knowledge (Organic Leaves)
        ======================================================================== -->
-  <section class="section yggdrasil-section" id="education">
+  <section class="section yggdrasil-section page-view" id="education">
     <div class="container yggdrasil-container">
       <div class="section-header-center reveal">
         <div class="section-pill">
@@ -853,7 +846,7 @@
   <!-- ==========================================================================
        6. Work & Leadership — Career Airport Journey
        ========================================================================== -->
-  <section class="airport-section" id="experience">
+  <section class="airport-section page-view" id="experience">
     <div class="airport-sticky-stage">
       <!-- Ambient Airport Atmosphere -->
       <div class="airport-ambient-light"></div>
@@ -1075,7 +1068,7 @@
   <!-- ==========================================================================
        Achievements & Certifications: Playing Cards on a Table
        ========================================================================== -->
-  <section class="section achievements-table-section" id="achievements">
+  <section class="section achievements-table-section page-view" id="achievements">
     <div class="container">
       <div class="section-header-center reveal">
         <div class="section-pill">&lt; Honors &gt;</div>
@@ -1254,7 +1247,7 @@
   <!-- ==========================================================================
        Get In Touch: Personal Developer Desk & Airmail Note
        ========================================================================== -->
-  <section class="section contact-desk-section" id="contact">
+  <section class="section contact-desk-section page-view" id="contact">
     <div class="container">
       <div class="section-header-center reveal">
         <div class="section-pill">&lt; Contact &gt;</div>
@@ -1373,23 +1366,73 @@
       </div>
     </div>
   </section>
+  </main>
 
-  <!-- Footer -->
+  <!-- Minimal Persistent Footer -->
   <footer class="footer">
     <div class="container footer-content">
       <div class="footer-copy">
         &copy; 2026 <strong>Battula Bhargav</strong>
       </div>
       <div class="footer-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="Battula_Bhargav_Resume.pdf" target="_blank" download>Resume</a>
+        <a href="mailto:battulabhargav222@gmail.com">Email</a>
         <a href="https://github.com/theNovember22" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/b22in" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="Battula_Bhargav_Resume.pdf" target="_blank" download>Resume</a>
       </div>
     </div>
   </footer>
+
+  <!-- Mobile Bottom Liquid Glass Dock (< 768px) -->
+  <nav class="mobile-dock-wrap" aria-label="Mobile Dock Navigation">
+    <div class="dock-more-popover" id="dockMorePopover" aria-hidden="true">
+      <div class="dock-more-grid">
+        <a href="#skills" class="dock-more-item" data-route="skills">
+          <span class="dock-more-icon"><i class="fa-solid fa-layer-group"></i></span>
+          <span class="dock-more-label">Skills</span>
+        </a>
+        <a href="#education" class="dock-more-item" data-route="education">
+          <span class="dock-more-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+          <span class="dock-more-label">Education</span>
+        </a>
+        <a href="#achievements" class="dock-more-item" data-route="achievements">
+          <span class="dock-more-icon"><i class="fa-solid fa-trophy"></i></span>
+          <span class="dock-more-label">Honors</span>
+        </a>
+        <a href="Battula_Bhargav_Resume.pdf" target="_blank" download class="dock-more-item dock-more-resume">
+          <span class="dock-more-icon"><i class="fa-solid fa-file-arrow-down"></i></span>
+          <span class="dock-more-label">Resume</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mobile-dock" id="mobileDock">
+      <a href="#hero" class="dock-item active" data-route="hero" aria-label="Home">
+        <span class="dock-icon"><i class="fa-solid fa-house"></i></span>
+        <span class="dock-label">Home</span>
+      </a>
+      <a href="#identity" class="dock-item" data-route="identity" aria-label="Identity">
+        <span class="dock-icon"><i class="fa-solid fa-user"></i></span>
+        <span class="dock-label">About</span>
+      </a>
+      <a href="#projects" class="dock-item" data-route="projects" aria-label="Projects">
+        <span class="dock-icon"><i class="fa-solid fa-code"></i></span>
+        <span class="dock-label">Projects</span>
+      </a>
+      <a href="#experience" class="dock-item" data-route="experience" aria-label="Experience">
+        <span class="dock-icon"><i class="fa-solid fa-briefcase"></i></span>
+        <span class="dock-label">Work</span>
+      </a>
+      <a href="#contact" class="dock-item" data-route="contact" aria-label="Contact">
+        <span class="dock-icon"><i class="fa-solid fa-envelope"></i></span>
+        <span class="dock-label">Contact</span>
+      </a>
+      <button type="button" class="dock-item dock-more-btn" id="dockMoreBtn" aria-expanded="false" aria-controls="dockMorePopover" aria-label="More Sections">
+        <span class="dock-icon"><i class="fa-solid fa-grip"></i></span>
+        <span class="dock-label">More</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- Floating Back to Top Button -->
   <button class="back-to-top" id="backToTop" aria-label="Back to Top">
@@ -1403,6 +1446,6 @@
   </div>
 
   <!-- Vanilla JavaScript App Logic -->
-  <script src="app.js?v=copy1"></script>
+  <script src="app.js?v=dock1"></script>
 </body>
 </html>

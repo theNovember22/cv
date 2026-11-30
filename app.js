@@ -11,6 +11,9 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  let refreshEducationTree = null;
+  let refreshExperienceRunway = null;
+
   // ==========================================
   // 1. Toast Notification System
   // ==========================================
@@ -296,7 +299,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (treeSection) {
     treeScrollObserver.observe(treeSection);
   }
-  setTimeout(triggerTreeAnimation, 1800);
+  refreshEducationTree = () => {
+    triggerTreeAnimation();
+  };
 
   // B. Interactive Branch, Stem & Leaf Focus on Hover
   yggdrasilLeafWrappers.forEach((wrapper) => {
@@ -394,33 +399,159 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==========================================
-  // 9. Scrollspy & Sticky Header Highlighting
+  // 13. Reveal Elements Observer
   // ==========================================
-  const sections = document.querySelectorAll("section[id]");
+  const revealElements = document.querySelectorAll(".reveal");
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: "0px 0px -40px 0px"
+    }
+  );
+
+  revealElements.forEach((el) => revealObserver.observe(el));
+
+  // ==========================================
+  // 9 & 11. Multipage Hash Router & Mobile Bottom Dock
+  // ==========================================
+  const pageViews = document.querySelectorAll(".page-view");
   const navLinks = document.querySelectorAll(".nav-link");
+  const dockItems = document.querySelectorAll(".mobile-dock .dock-item[data-route]");
+  const dockMoreItems = document.querySelectorAll(".dock-more-item[data-route]");
+  const dockMoreBtn = document.getElementById("dockMoreBtn");
+  const dockMorePopover = document.getElementById("dockMorePopover");
+  const MORE_ROUTES = new Set(["skills", "education", "achievements"]);
+  const ROUTE_ALIASES = { about: "identity" };
+  const VALID_ROUTES = new Set(Array.from(pageViews, (sec) => sec.id));
 
-  function scrollSpy() {
-    const scrollPos = window.scrollY + 140;
+  function setDockMoreState(open) {
+    if (!dockMorePopover || !dockMoreBtn) return;
+    dockMorePopover.classList.toggle("open", open);
+    dockMorePopover.setAttribute("aria-hidden", (!open).toString());
+    dockMoreBtn.setAttribute("aria-expanded", open.toString());
+    dockMoreBtn.classList.toggle("open", open);
+  }
 
-    sections.forEach((section) => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute("id");
+  function resolveRoute(rawHash) {
+    const cleaned = (rawHash || "").replace(/^#/, "").trim().toLowerCase();
+    const mapped = ROUTE_ALIASES[cleaned] || cleaned;
+    return VALID_ROUTES.has(mapped) ? mapped : "hero";
+  }
 
-      if (scrollPos >= top && scrollPos < top + height) {
-        navLinks.forEach((link) => {
-          link.classList.remove("active");
-          const href = link.getAttribute("href");
-          if (href === `#${id}` || (id === "identity" && href === "#about")) {
-            link.classList.add("active");
+  function revealActivePage(targetSection) {
+    if (!targetSection) return;
+    targetSection.querySelectorAll(".reveal").forEach((el) => {
+      el.classList.add("active");
+      revealObserver.unobserve(el);
+    });
+  }
+
+  function syncRouteNavigation(routeId) {
+    navLinks.forEach((link) => {
+      const href = (link.getAttribute("href") || "").replace(/^#/, "").toLowerCase();
+      const target = ROUTE_ALIASES[href] || href;
+      link.classList.toggle("active", target === routeId);
+    });
+
+    dockItems.forEach((item) => {
+      item.classList.toggle("active", item.getAttribute("data-route") === routeId);
+    });
+
+    dockMoreItems.forEach((item) => {
+      item.classList.toggle("active", item.getAttribute("data-route") === routeId);
+    });
+
+    if (dockMoreBtn) {
+      dockMoreBtn.classList.toggle("active", MORE_ROUTES.has(routeId));
+    }
+  }
+
+  function navigateTo(rawRoute, options = {}) {
+    const routeId = resolveRoute(rawRoute);
+    let activeSection = null;
+
+    pageViews.forEach((section) => {
+      const isMatch = section.id === routeId;
+      section.classList.toggle("active", isMatch);
+      if (isMatch) activeSection = section;
+    });
+
+    revealActivePage(activeSection);
+    syncRouteNavigation(routeId);
+    setDockMoreState(false);
+
+    if (options.updateHash !== false) {
+      const targetHash = `#${routeId}`;
+      if (window.location.hash !== targetHash) {
+        try {
+          if (options.replace) {
+            history.replaceState(null, "", targetHash);
+          } else {
+            history.pushState(null, "", targetHash);
           }
-        });
+        } catch (err) {
+          window.location.hash = targetHash;
+        }
+      }
+    }
+
+    if (options.scrollToTop !== false) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    requestAnimationFrame(() => {
+      if (routeId === "education" && typeof refreshEducationTree === "function") {
+        refreshEducationTree();
+      }
+      if (routeId === "experience" && typeof refreshExperienceRunway === "function") {
+        refreshExperienceRunway();
       }
     });
   }
 
-  window.addEventListener("scroll", scrollSpy, { passive: true });
-  scrollSpy();
+  if (dockMoreBtn && dockMorePopover) {
+    dockMoreBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setDockMoreState(!dockMorePopover.classList.contains("open"));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (dockMorePopover.classList.contains("open") && !e.target.closest(".mobile-dock-wrap")) {
+        setDockMoreState(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && dockMorePopover.classList.contains("open")) {
+        setDockMoreState(false);
+      }
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const rawHref = link.getAttribute("href");
+    if (!rawHref || rawHref === "#") return;
+    const cleaned = rawHref.slice(1).trim().toLowerCase();
+    const mapped = ROUTE_ALIASES[cleaned] || cleaned;
+    if (!VALID_ROUTES.has(mapped)) return;
+
+    e.preventDefault();
+    navigateTo(mapped);
+  });
+
+  window.addEventListener("hashchange", () => {
+    navigateTo(window.location.hash, { updateHash: false });
+  });
 
   // ==========================================
   // 10. Back to Top Button
@@ -442,67 +573,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
-
-  // ==========================================
-  // 11. Mobile Menu Toggle
-  // ==========================================
-  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-  const navMenu = document.getElementById("navMenu");
-
-  if (mobileMenuBtn && navMenu) {
-    function setMobileMenuState(open) {
-      navMenu.classList.toggle("open", open);
-      mobileMenuBtn.setAttribute("aria-expanded", open.toString());
-      const icon = mobileMenuBtn.querySelector("i");
-      if (icon) {
-        icon.className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";
-      }
-    }
-
-    mobileMenuBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      setMobileMenuState(!navMenu.classList.contains("open"));
-    });
-
-    navMenu.querySelectorAll(".nav-link").forEach((link) => {
-      link.addEventListener("click", () => {
-        setMobileMenuState(false);
-      });
-    });
-
-    document.addEventListener("click", (e) => {
-      if (navMenu.classList.contains("open") && !e.target.closest("#navbar")) {
-        setMobileMenuState(false);
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && navMenu.classList.contains("open")) {
-        setMobileMenuState(false);
-      }
-    });
-  }
-
-  // ==========================================
-  // 13. Reveal Elements Observer
-  // ==========================================
-  const revealElements = document.querySelectorAll(".reveal");
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("active");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.12,
-      rootMargin: "0px 0px -40px 0px"
-    }
-  );
-
-  revealElements.forEach((el) => revealObserver.observe(el));
 
   // ==========================================
   // 14. Career Airport Journey Controller (Minimal Scroll-Controlled Aircraft)
@@ -678,6 +748,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("scroll", onAirportScroll, { passive: true });
     window.addEventListener("resize", updateAirportJourney, { passive: true });
+    refreshExperienceRunway = () => {
+      initAirportRunway();
+      updateAirportJourney();
+    };
     updateAirportJourney();
 
     // Click airport stop on mobile/tablet to toggle accordion panel
@@ -815,5 +889,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("resize", syncPlayingCardsMobileDefault, { passive: true });
   syncPlayingCardsMobileDefault();
+
+  navigateTo(window.location.hash || "#hero", {
+    replace: true,
+    updateHash: Boolean(window.location.hash),
+    scrollToTop: false
+  });
 
 });
