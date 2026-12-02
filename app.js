@@ -1198,6 +1198,110 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", renderMobilePlayingCardDeck, { passive: true });
   renderMobilePlayingCardDeck();
 
+  // ==========================================
+  // 17. Portrait Doodle & "By Day / By Night" Persona Switcher
+  // ==========================================
+  const personaLayers = Array.from(document.querySelectorAll("#portraitDoodleSvg .doodle-layer"));
+  const personaTagLeft = document.getElementById("personaTagLeft");
+  const personaTagRight = document.getElementById("personaTagRight");
+  const personaSwitchRow = document.getElementById("personaSwitchRow");
+  const PERSONA_MODES = [
+    { left: "active learning nerd", leftColor: "#0A84FF", right: "late-night debugger", rightColor: "#FF9F0A" },
+    { left: "espresso builder", leftColor: "#30D158", right: "cinema enthusiast", rightColor: "#FF375F" },
+    { left: "ncc corporal", leftColor: "#FF9F0A", right: "puzzle solver", rightColor: "#BF5AF2" },
+    { left: "clean code purist", leftColor: "#64D2FF", right: "curious tinkerer", rightColor: "#FF453A" }
+  ];
+  let personaIdx = 0;
+
+  function applyPersonaMode(nextIdx) {
+    personaIdx = ((nextIdx % PERSONA_MODES.length) + PERSONA_MODES.length) % PERSONA_MODES.length;
+    const mode = PERSONA_MODES[personaIdx];
+    personaLayers.forEach((layer, idx) => {
+      layer.classList.toggle("active", idx === personaIdx);
+    });
+    if (personaTagLeft) {
+      personaTagLeft.textContent = mode.left;
+      personaTagLeft.style.color = mode.leftColor;
+    }
+    if (personaTagRight) {
+      personaTagRight.textContent = mode.right;
+      personaTagRight.style.color = mode.rightColor;
+    }
+  }
+
+  if (personaLayers.length && personaTagLeft && personaTagRight) {
+    applyPersonaMode(0);
+    setInterval(() => applyPersonaMode(personaIdx + 1), 2800);
+    if (personaSwitchRow) {
+      personaSwitchRow.addEventListener("click", () => applyPersonaMode(personaIdx + 1));
+    }
+  }
+
+  // ==========================================
+  // 18. Interactive "Water My Studio Plant!" (Drag or Tap)
+  // ==========================================
+  const studioPlantStage = document.getElementById("studioPlantStage");
+  const plantDropZone = document.getElementById("plantDropZone");
+  const wateringCanBtn = document.getElementById("wateringCanBtn");
+  const plantStageLabel = document.getElementById("plantStageLabel");
+  const canHintText = document.getElementById("canHintText");
+  let plantStage = 1;
+  let waterAnimTimer = null;
+
+  function triggerWaterPlant() {
+    if (!studioPlantStage) return;
+    plantStage = plantStage >= 4 ? 1 : plantStage + 1;
+    studioPlantStage.setAttribute("data-stage", String(plantStage));
+    studioPlantStage.classList.remove("watering");
+    void studioPlantStage.offsetWidth;
+    studioPlantStage.classList.add("watering");
+
+    if (waterAnimTimer) clearTimeout(waterAnimTimer);
+    waterAnimTimer = setTimeout(() => {
+      studioPlantStage.classList.remove("watering");
+    }, 750);
+
+    if (plantStageLabel) {
+      plantStageLabel.textContent = `stage ${plantStage} of 4`;
+    }
+    if (canHintText) {
+      canHintText.textContent = plantStage === 4 ? "bloomed!" : "again!";
+    }
+    if (plantStage === 4) {
+      showToast("Studio plant bloomed! Thanks for visiting.", "fa-seedling");
+    }
+  }
+
+  if (wateringCanBtn && plantDropZone) {
+    wateringCanBtn.addEventListener("dragstart", (e) => {
+      e.dataTransfer?.setData("text/plain", "water");
+      wateringCanBtn.classList.add("dragging");
+    });
+    wateringCanBtn.addEventListener("dragend", () => {
+      wateringCanBtn.classList.remove("dragging");
+    });
+    plantDropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      plantDropZone.classList.add("drop-hover");
+    });
+    plantDropZone.addEventListener("dragleave", () => {
+      plantDropZone.classList.remove("drop-hover");
+    });
+    plantDropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      plantDropZone.classList.remove("drop-hover");
+      triggerWaterPlant();
+    });
+    wateringCanBtn.addEventListener("click", triggerWaterPlant);
+    plantDropZone.addEventListener("click", triggerWaterPlant);
+    wateringCanBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerWaterPlant();
+      }
+    });
+  }
+
   syncViewportMode();
   if (!isMobileViewport() && window.location.hash) {
     navigateTo(window.location.hash, { replace: true, instant: true });

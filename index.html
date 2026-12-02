@@ -18,16 +18,16 @@
   <meta property="og:url" content="https://thenovember22.github.io/cv/">
   <meta property="og:type" content="website">
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Inter, JetBrains Mono & Pixelify Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- FontAwesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <!-- Apple HIG Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=prism3">
+  <link rel="stylesheet" href="styles.css?v=studio1">
 </head>
 <body>
   <!-- Apple Subtle Ambient Glow Lights -->
@@ -89,6 +89,8 @@
           <h1 class="hero-title">
             Hi, this is <span class="gradient-text">Bhargav</span>
           </h1>
+
+          <p class="studio-greeting">welcome to my engineering studio.</p>
 
           <div class="hero-typing-wrapper">
             <span>I'm a</span>
@@ -182,6 +184,11 @@
           </div>
         </div>
       </div>
+
+      <!-- Minimal Studio Scroll Nudge (Desktop/iPad) -->
+      <a href="#identity" class="studio-scroll-cue" aria-label="Scroll to About">
+        <span class="cue-chevrons">v &nbsp; v &nbsp; v</span>
+      </a>
     </div>
   </section>
 
@@ -198,14 +205,45 @@
       </div>
 
       <div class="identity-stage">
-        <!-- Cinematic Photo Reveal Stage -->
+        <!-- Cinematic Photo Reveal Stage (Washi Taped + Playful Doodle Overlay) -->
         <div class="photo-reveal-container" id="photoRevealContainer">
+          <!-- Masking / Washi Tape Strip -->
+          <div class="photo-washi-tape" aria-hidden="true"></div>
+
           <div class="photo-liquid-frame" id="photoLiquidFrame">
             <!-- Glass Specular Glare Layer -->
             <div class="photo-glass-glare" id="photoGlare"></div>
 
             <!-- Portrait Image -->
             <img src="profile.jpg" alt="Battula Bhargav - Software Engineer &amp; AI Researcher" class="photo-reveal-img" id="photoImg" loading="lazy">
+
+            <!-- Cycling Hand-Drawn SVG Persona Doodle Overlays (Inspired by Studio Portraits) -->
+            <svg class="portrait-doodle-overlay" id="portraitDoodleSvg" viewBox="0 0 300 340" fill="none" aria-hidden="true">
+              <!-- Layer 0: Playful Red Sketch Glasses -->
+              <g class="doodle-layer active" data-persona-idx="0">
+                <rect x="103" y="140" width="38" height="24" rx="8" stroke="#FF453A" stroke-width="4.5" transform="rotate(-3 122 152)" />
+                <rect x="155" y="139" width="38" height="24" rx="8" stroke="#FF453A" stroke-width="4.5" transform="rotate(2 174 151)" />
+                <path d="M141 150 Q148 145 155 150" stroke="#FF453A" stroke-width="4" stroke-linecap="round" />
+              </g>
+              <!-- Layer 1: Sketch Headphones / Music Vibes -->
+              <g class="doodle-layer" data-persona-idx="1">
+                <path d="M92 126 C92 52, 208 52, 208 126" stroke="#64D2FF" stroke-width="5.5" stroke-linecap="round" />
+                <rect x="82" y="108" width="16" height="34" rx="8" fill="#64D2FF" />
+                <rect x="202" y="108" width="16" height="34" rx="8" fill="#64D2FF" />
+              </g>
+              <!-- Layer 2: Electric Crown / Sparkles -->
+              <g class="doodle-layer" data-persona-idx="2">
+                <path d="M114 70 L125 46 L149 62 L173 46 L184 70 Z" stroke="#FFD60A" stroke-width="4" stroke-linejoin="round" fill="rgba(255,214,10,0.16)" />
+                <path d="M214 68 L220 56 L226 68 L238 74 L226 80 L220 92 L214 80 L202 74 Z" fill="#FFD60A" />
+              </g>
+              <!-- Layer 3: Neural Constellation Halo -->
+              <g class="doodle-layer" data-persona-idx="3">
+                <circle cx="98" cy="76" r="5" fill="#30D158" />
+                <circle cx="150" cy="50" r="6" fill="#BF5AF2" />
+                <circle cx="204" cy="76" r="5" fill="#0A84FF" />
+                <path d="M98 76 L150 50 L204 76" stroke="#30D158" stroke-width="2.5" stroke-dasharray="4 4" />
+              </g>
+            </svg>
 
             <!-- Cinematic Frosted Glass Veil (Melt/Dissolve on scroll) -->
             <div class="photo-reveal-veil" id="photoVeil"></div>
@@ -232,6 +270,15 @@
           <p class="identity-bio">
             These days, my research focuses on <strong>Reliability-Aware Active Learning</strong>—helping models recognize when they aren't sure so they can ask a human before making mistakes.
           </p>
+
+          <!-- Playful By-Day / By-Night Cycling Persona Switcher -->
+          <div class="persona-switch-row" id="personaSwitchRow" title="Tap to cycle vibe">
+            <span class="persona-lead">By day I'm a systems &amp; AI engineer, and by night I'm a...</span>
+            <div class="persona-tags-pair">
+              <span class="persona-tag tag-left" id="personaTagLeft">active learning nerd</span>
+              <span class="persona-tag tag-right" id="personaTagRight">late-night debugger</span>
+            </div>
+          </div>
           
           <div class="identity-metrics-row">
             <div class="identity-metric-pod">
@@ -289,8 +336,10 @@
       <!-- Project Cards Stack (Sticky Stacking Project Cards) -->
       <div class="projects-stack" id="projectsStack">
 
-        <div id="sticky-card-1" class="sticky-card">
+        <div id="sticky-card-1" class="sticky-card pin-card-tilt-l">
         <!-- 1. Personal AI Voice Assistant -->
+        <div class="studio-pushpin" aria-hidden="true"></div>
+        <div class="project-hover-caption">wake-word + groq llm</div>
         <div class="abusaid-project-card" data-filter="ai">
           <div class="project-window-top">
             <div class="mac-traffic-lights">
@@ -333,8 +382,10 @@
 
         </div>
 
-        <div id="sticky-card-2" class="sticky-card">
+        <div id="sticky-card-2" class="sticky-card pin-card-tilt-r pin-card-stagger">
         <!-- 2. MovieGo+ -->
+        <div class="studio-pushpin" aria-hidden="true"></div>
+        <div class="project-hover-caption">live seat map + mongodb</div>
         <div class="abusaid-project-card" data-filter="fullstack">
           <div class="project-window-top">
             <div class="mac-traffic-lights">
@@ -377,8 +428,10 @@
 
         </div>
 
-        <div id="sticky-card-3" class="sticky-card">
+        <div id="sticky-card-3" class="sticky-card pin-card-tilt-r">
         <!-- 3. CNN Digit Recognition -->
+        <div class="studio-pushpin" aria-hidden="true"></div>
+        <div class="project-hover-caption">lenet-5 real-time canvas</div>
         <div class="abusaid-project-card" data-filter="ai">
           <div class="project-window-top">
             <div class="mac-traffic-lights">
@@ -421,8 +474,10 @@
 
         </div>
 
-        <div id="sticky-card-4" class="sticky-card">
+        <div id="sticky-card-4" class="sticky-card pin-card-tilt-l pin-card-stagger">
         <!-- 4. BayGrid Smart Parking -->
+        <div class="studio-pushpin" aria-hidden="true"></div>
+        <div class="project-hover-caption">c++ oop spot engine</div>
         <div class="abusaid-project-card" data-filter="systems">
           <div class="project-window-top">
             <div class="mac-traffic-lights">
@@ -466,6 +521,15 @@
         </div>
 
       </div>
+
+      <!-- Pinboard Studio Corner Spot Doodle (Desktop Margin Whisper) -->
+      <svg class="pinboard-doodle" viewBox="0 0 110 90" fill="none" aria-hidden="true">
+        <path d="M34 62 C20 62, 16 32, 32 24 C44 18, 48 44, 34 44 C26 44, 28 32, 34 34" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <path d="M74 62 C88 62, 92 32, 76 24 C64 18, 60 44, 74 44 C82 44, 80 32, 74 34" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <path d="M36 62 C36 42, 72 42, 72 62 L68 78 L58 68 L50 78 L42 68 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+        <circle cx="48" cy="54" r="2.2" fill="currentColor" />
+        <circle cx="60" cy="54" r="2.2" fill="currentColor" />
+      </svg>
     </div>
   </section>
 
@@ -1360,7 +1424,80 @@
       <div class="section-header-center reveal">
         <div class="section-pill">&lt; Contact &gt;</div>
         <h2 class="section-title">Get In Touch</h2>
-        <p class="section-subtitle">Happy to chat about roles, projects, or ideas.</p>
+        <p class="section-subtitle">Always looking to grow. Happy to chat about systems, AI, or new roles.</p>
+      </div>
+
+      <!-- Interactive Studio Plant Toy (Drag or Tap Watering Can to Grow, Inspired by Studio Craft) -->
+      <div class="studio-plant-stage reveal" id="studioPlantStage" data-stage="1">
+        <div class="plant-heading-row">
+          <span class="plant-pixel-heading" id="plantHeadingText">water my studio plant!</span>
+          <svg class="plant-curved-arrow" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+            <path d="M8 14 C56 12, 80 42, 68 78" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M61 68 L68 79 L78 71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div class="plant-playground">
+          <!-- Potted Sprout SVG (Stages 1 to 4) -->
+          <div class="potted-plant-dropzone" id="plantDropZone" role="button" tabindex="0" aria-label="Studio Plant — tap or drop watering can to grow">
+            <svg class="studio-plant-svg" viewBox="0 0 180 190" fill="none">
+              <!-- Falling Water Droplets (animated when watered) -->
+              <g class="water-droplets">
+                <circle cx="72" cy="36" r="3" fill="#64D2FF" />
+                <circle cx="88" cy="24" r="3.5" fill="#0A84FF" />
+                <circle cx="104" cy="38" r="2.8" fill="#64D2FF" />
+              </g>
+
+              <!-- Stage 1+ Base Stems & Core Leaf -->
+              <path class="plant-stem s1" d="M90 126 C88 102, 82 84, 72 68" stroke="#30D158" stroke-width="4" stroke-linecap="round" />
+              <path class="plant-leaf s1" d="M72 68 C54 64, 48 48, 62 44 C76 40, 80 56, 72 68 Z" fill="#30D158" />
+              <path class="plant-stem s1" d="M90 126 C94 100, 102 84, 114 74" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" />
+              <path class="plant-leaf s1" d="M114 74 C128 64, 138 72, 128 84 C120 92, 110 84, 114 74 Z" fill="#34D399" />
+
+              <!-- Stage 2+ Taller Center Shoot & Buds -->
+              <g class="growth-stage-2">
+                <path d="M90 126 C90 92, 92 64, 90 44" stroke="#30D158" stroke-width="3.8" stroke-linecap="round" />
+                <path d="M90 44 C82 32, 90 20, 96 32 C100 38, 94 44, 90 44 Z" fill="#FF9F0A" />
+              </g>
+
+              <!-- Stage 3+ Side Blossoms -->
+              <g class="growth-stage-3">
+                <path d="M90 126 C72 114, 56 102, 46 92" stroke="#8B5A2B" stroke-width="3" stroke-linecap="round" />
+                <circle cx="43" cy="89" r="9" fill="#FF453A" />
+                <circle cx="43" cy="89" r="3.5" fill="#FFD60A" />
+                <path d="M90 126 C110 112, 128 102, 140 94" stroke="#30D158" stroke-width="3" stroke-linecap="round" />
+                <circle cx="143" cy="91" r="8.5" fill="#FF375F" />
+                <circle cx="143" cy="91" r="3.2" fill="#FFFFFF" />
+              </g>
+
+              <!-- Stage 4 Full Neural Crown Bloom -->
+              <g class="growth-stage-4">
+                <circle cx="90" cy="30" r="11" fill="#BF5AF2" />
+                <circle cx="90" cy="30" r="4.5" fill="#FFD60A" />
+                <circle cx="66" cy="40" r="6" fill="#64D2FF" />
+                <circle cx="116" cy="44" r="6" fill="#30D158" />
+              </g>
+
+              <!-- Warm Terracotta / Amber Studio Pot -->
+              <path d="M62 126 H118 L111 174 C110 178, 106 181, 102 181 H78 C74 181, 70 178, 69 174 Z" fill="#F5B82E" />
+              <rect x="57" y="121" width="66" height="10" rx="5" fill="#FFD60A" />
+              <line x1="74" y1="138" x2="77" y2="169" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <span class="plant-stage-pill" id="plantStageLabel">stage 1 of 4</span>
+          </div>
+
+          <!-- Draggable / Tappable Blue Studio Watering Can -->
+          <div class="watering-can-wrap" id="wateringCanBtn" draggable="true" role="button" tabindex="0" aria-label="Pick up or tap to water plant">
+            <svg class="watering-can-svg" viewBox="0 0 110 86" fill="none">
+              <path d="M40 34 H78 L84 72 H36 Z" fill="#0A84FF" stroke="#64D2FF" stroke-width="2" stroke-linejoin="round" />
+              <path d="M38 56 L12 34 L16 28 L40 46 Z" fill="#0A84FF" />
+              <ellipse cx="12" cy="30" rx="5" ry="7" fill="#64D2FF" transform="rotate(-35 12 30)" />
+              <path d="M78 38 C98 34, 100 66, 82 66" stroke="#0A84FF" stroke-width="5.5" stroke-linecap="round" />
+              <path d="M48 64 V54 M56 64 V54 M64 64 V54 M72 64 V54" stroke="rgba(255,255,255,0.6)" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span class="can-hint-label" id="canHintText">pick me up</span>
+          </div>
+        </div>
       </div>
 
       <!-- Developer Desk / Personal Letter Canvas -->
@@ -1541,6 +1678,6 @@
   </div>
 
   <!-- Vanilla JavaScript App Logic -->
-  <script src="app.js?v=prism1"></script>
+  <script src="app.js?v=studio1"></script>
 </body>
 </html>
