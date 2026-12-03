@@ -152,16 +152,17 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--bg-base);
+  background: linear-gradient(180deg, #000000 0%, #08090B 50%, #000000 100%);
+  background-color: #000000;
   color: var(--text-primary);
   line-height: 1.6;
   position: relative;
-  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   max-width: 100%;
   overflow-x: clip;
 }
 
-/* Apple Ambient Lighting Background (Blue, Purple, Green Orbs) */
+/* Monochrome Ambient Depth Orbs (Pure Black/White Gradients, Zero Color Cast) */
 .ambient-glow-1 {
   position: fixed;
   top: -150px;
@@ -169,7 +170,7 @@ body {
   width: 650px;
   height: 650px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(10, 132, 255, 0.14) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.045) 0%, transparent 70%);
   filter: blur(90px);
   pointer-events: none;
   z-index: 0;
@@ -182,7 +183,7 @@ body {
   width: 600px;
   height: 600px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(191, 90, 242, 0.12) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
   filter: blur(100px);
   pointer-events: none;
   z-index: 0;
@@ -195,7 +196,7 @@ body {
   width: 550px;
   height: 550px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(48, 209, 88, 0.10) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.035) 0%, transparent 70%);
   filter: blur(90px);
   pointer-events: none;
   z-index: 0;
@@ -1196,27 +1197,21 @@ body.light-theme .nav-link.active {
   z-index: 5;
 }
 
-/* Ambient Subtle Runway Light */
+/* Ambient Subtle Runway Light (Pure Monochrome Depth) */
 .airport-ambient-light {
   position: absolute;
   top: 18%;
   left: 6%;
   width: 88%;
   height: 64%;
-  background:
-    radial-gradient(circle at 22% 45%, rgba(10, 132, 255, 0.18) 0%, transparent 45%),
-    radial-gradient(circle at 55% 35%, rgba(94, 92, 230, 0.14) 0%, transparent 48%),
-    radial-gradient(circle at 82% 62%, rgba(48, 209, 88, 0.16) 0%, transparent 45%);
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.04) 0%, transparent 65%);
   pointer-events: none;
   z-index: 1;
   filter: blur(60px);
 }
 
 body.light-theme .airport-ambient-light {
-  background:
-    radial-gradient(circle at 22% 45%, rgba(0, 113, 227, 0.13) 0%, transparent 45%),
-    radial-gradient(circle at 55% 35%, rgba(94, 92, 230, 0.10) 0%, transparent 48%),
-    radial-gradient(circle at 82% 62%, rgba(4, 120, 87, 0.12) 0%, transparent 45%);
+  background: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.025) 0%, transparent 65%);
 }
 
 /* Header & Minimal Transit Bar */
@@ -2864,7 +2859,7 @@ body.light-theme .yggdrasil-leaf-pod:hover .leaf-vein-main {
   overflow: visible;
 }
 
-/* Ambient Overhead Table Spotlight */
+/* Ambient Overhead Table Spotlight (Monochrome Studio Depth) */
 .table-ambient-spotlight {
   position: absolute;
   top: -80px;
@@ -2872,7 +2867,7 @@ body.light-theme .yggdrasil-leaf-pod:hover .leaf-vein-main {
   transform: translateX(-50%);
   width: 720px;
   height: 380px;
-  background: radial-gradient(ellipse at center, rgba(10, 132, 255, 0.18) 0%, rgba(191, 90, 242, 0.08) 45%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.05) 0%, transparent 68%);
   pointer-events: none;
   z-index: 0;
 }
@@ -3400,20 +3395,21 @@ body.light-theme .yggdrasil-leaf-pod:hover .leaf-vein-main {
   gap: 12px;
   padding: 14px 34px;
   border-radius: var(--radius-full);
-  background: linear-gradient(135deg, #0A84FF, #0071E3);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(180deg, #2997FF 0%, #0071E3 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   color: #FFFFFF;
   font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(10, 132, 255, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.40), 0 8px 24px rgba(10, 132, 255, 0.36);
   transition: transform 250ms ease, box-shadow 250ms ease, background-color 250ms ease;
 }
 
 .btn-write-cta:hover {
+  background: linear-gradient(180deg, #40A9FF 0%, #0A84FF 100%);
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(10, 132, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), 0 12px 30px rgba(10, 132, 255, 0.48);
 }
 
 .btn-write-cta .cta-arrow {
@@ -4037,8 +4033,8 @@ body:not(.light-theme) .nav-link:hover {
 
 body:not(.light-theme) .nav-link.active {
   color: #FFFFFF;
-  background: linear-gradient(135deg, #0A84FF 0%, #5E5CE6 100%);
-  box-shadow: 0 4px 16px rgba(10, 132, 255, 0.45);
+  background: linear-gradient(180deg, #2997FF 0%, #0071E3 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(10, 132, 255, 0.38);
 }
 
 body:not(.light-theme) .brand:hover .brand-name {
@@ -4090,7 +4086,7 @@ body:not(.light-theme) .hero-pill {
 }
 
 body:not(.light-theme) .gradient-text {
-  background: linear-gradient(135deg, #FFFFFF 15%, var(--apple-cyan) 45%, var(--apple-blue) 75%, var(--apple-purple) 100%) !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #C6CAD2 100%) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   display: inline-block;
@@ -4167,70 +4163,78 @@ body:not(.light-theme) .project-filter-btn[data-filter="systems"].active {
   box-shadow: 0 4px 20px rgba(48, 209, 88, 0.55) !important;
 }
 
-/* Dark Mode Action Buttons */
+/* Dark Mode Action Buttons (Single-Hue Glossy Gradients) */
 body:not(.light-theme) .btn-primary {
-  background: linear-gradient(135deg, #0071E3 0%, #0A84FF 100%) !important;
+  background: linear-gradient(180deg, #2997FF 0%, #0071E3 100%) !important;
   color: #FFFFFF !important;
-  border: 1px solid rgba(100, 210, 255, 0.4) !important;
-  box-shadow: 0 4px 18px rgba(10, 132, 255, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.40), 0 6px 20px rgba(10, 132, 255, 0.36) !important;
 }
 body:not(.light-theme) .btn-primary:hover {
-  background: linear-gradient(135deg, #0077ED 0%, #64D2FF 100%) !important;
-  box-shadow: 0 6px 26px rgba(10, 132, 255, 0.6) !important;
+  background: linear-gradient(180deg, #40A9FF 0%, #0A84FF 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), 0 8px 26px rgba(10, 132, 255, 0.52) !important;
   transform: translateY(-2px);
 }
 
+body:not(.light-theme) .btn-glass {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.14) 0%, rgba(20, 21, 26, 0.72) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 18px rgba(0, 0, 0, 0.38) !important;
+}
 body:not(.light-theme) .btn-glass:hover {
-  border-color: var(--apple-purple) !important;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.20) 0%, rgba(26, 28, 34, 0.80) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 18px rgba(191, 90, 242, 0.35) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 22px rgba(0, 0, 0, 0.48) !important;
 }
 
 body:not(.light-theme) .btn-header-resume {
-  background: rgba(10, 132, 255, 0.12) !important;
-  border: 1px solid rgba(10, 132, 255, 0.3) !important;
-  color: var(--apple-cyan) !important;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.14) 0%, rgba(18, 19, 24, 0.72) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 4px 14px rgba(0, 0, 0, 0.35) !important;
 }
 body:not(.light-theme) .btn-header-resume:hover {
-  background: var(--apple-blue) !important;
+  background: linear-gradient(180deg, #2997FF 0%, #0071E3 100%) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 18px rgba(10, 132, 255, 0.45) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.40), 0 6px 20px rgba(10, 132, 255, 0.40) !important;
 }
 
-/* GitHub Emerald Green Accent (APPLIES TO BOTH MODES) */
+/* GitHub Single-Hue Emerald Glossy Gradient (APPLIES TO BOTH MODES) */
 .btn-project-cta.code,
 .btn-github-emerald {
-  background: linear-gradient(135deg, #064E3B 0%, #059669 45%, #30D158 100%) !important;
-  border: 1px solid rgba(48, 209, 88, 0.45) !important;
+  background: linear-gradient(180deg, #34D399 0%, #059669 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 18px rgba(48, 209, 88, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.40), 0 5px 18px rgba(5, 150, 105, 0.35) !important;
 }
 .btn-project-cta.code:hover,
 .btn-github-emerald:hover {
-  background: linear-gradient(135deg, #047857 0%, #30D158 100%) !important;
-  border-color: #34D399 !important;
-  box-shadow: 0 6px 26px rgba(48, 209, 88, 0.55), 0 0 35px rgba(48, 209, 88, 0.35) !important;
+  background: linear-gradient(180deg, #4ADE80 0%, #047857 100%) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), 0 8px 24px rgba(5, 150, 105, 0.48) !important;
   transform: translateY(-2px);
 }
 
 body:not(.light-theme) .btn-project-cta.demo {
-  background: linear-gradient(135deg, #0071E3 0%, #0A84FF 100%) !important;
-  border: 1px solid rgba(100, 210, 255, 0.35) !important;
+  background: linear-gradient(180deg, #2997FF 0%, #0071E3 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 16px rgba(10, 132, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.40), 0 5px 18px rgba(0, 113, 227, 0.36) !important;
 }
 body:not(.light-theme) .btn-project-cta.demo:hover {
-  background: linear-gradient(135deg, #0077ED 0%, #64D2FF 100%) !important;
-  border-color: #64D2FF !important;
-  box-shadow: 0 6px 24px rgba(10, 132, 255, 0.55), 0 0 30px rgba(100, 210, 255, 0.3) !important;
+  background: linear-gradient(180deg, #40A9FF 0%, #0A84FF 100%) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), 0 8px 24px rgba(10, 132, 255, 0.50) !important;
   transform: translateY(-2px);
 }
 
 body:not(.light-theme) .btn-project-cta.research {
-  background: linear-gradient(135deg, #5E5CE6 0%, #BF5AF2 100%) !important;
-  border: 1px solid rgba(191, 90, 242, 0.35) !important;
+  background: linear-gradient(180deg, #A855F7 0%, #7E22CE 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 16px rgba(191, 90, 242, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 5px 18px rgba(126, 34, 206, 0.35) !important;
 }
 body:not(.light-theme) .btn-project-cta.research:hover {
   background: linear-gradient(135deg, #6E6CE6 0%, #CF70FF 100%) !important;
@@ -4478,22 +4482,23 @@ body:not(.light-theme) .code-comment { color: var(--text-muted) !important; font
    B. LIGHT THEME COMPLETE SYSTEM (Context-Aware, 100% Readable, Liquid Glass)
    -------------------------------------------------------------------------- */
 
-/* 1. Ambient Lighting & Body Background */
+/* 1. Ambient Lighting & Pure White/Mist Body Background */
 body.light-theme {
-  background-color: var(--bg-base);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F5F7 50%, #FFFFFF 100%);
+  background-color: #FFFFFF;
   color: var(--text-primary);
 }
 
 body.light-theme .ambient-glow-1 {
-  background: radial-gradient(circle, rgba(0, 113, 227, 0.13) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.025) 0%, transparent 70%);
 }
 
 body.light-theme .ambient-glow-2 {
-  background: radial-gradient(circle, rgba(147, 51, 234, 0.10) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.02) 0%, transparent 70%);
 }
 
 body.light-theme .ambient-glow-3 {
-  background: radial-gradient(circle, rgba(48, 209, 88, 0.10) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.025) 0%, transparent 70%);
 }
 
 body.light-theme::before {
@@ -5138,17 +5143,17 @@ body.light-theme .airport-header-wrap .section-subtitle {
   color: #4B4B52;
 }
 
-/* 10. Achievements Playing Cards in Light Mode */
+/* 10. Achievements Playing Cards Table in Light Mode */
 body.light-theme .cards-table-surface {
-  background: radial-gradient(130% 120% at 50% 15%, rgba(240, 244, 250, 0.88) 0%, rgba(222, 228, 238, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(241, 242, 246, 0.94) 100%);
   border: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 
-    inset 0 2px 18px rgba(0, 0, 0, 0.04), 
-    0 24px 60px rgba(0, 0, 0, 0.07);
+    inset 0 2px 18px rgba(0, 0, 0, 0.03), 
+    0 24px 60px rgba(0, 0, 0, 0.06);
 }
 
 body.light-theme .table-ambient-spotlight {
-  background: radial-gradient(ellipse at center, rgba(0, 113, 227, 0.1) 0%, rgba(191, 90, 242, 0.04) 45%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.025) 0%, transparent 70%);
 }
 
 body.light-theme .playing-card {
@@ -6238,7 +6243,7 @@ body.light-theme .terminal-chip {
   display: none;
 }
 
-/* Optical Liquid Glass + Prism Total Internal Reflection (TIR) Border System */
+/* Pure Colorless Glossy Crystal Glass System (Obsidian Black & Frosted White, Zero Color Cast) */
 .code-window,
 .abusaid-project-card,
 .identity-metric-pod,
@@ -6253,8 +6258,8 @@ body.light-theme .terminal-chip {
   border: 1px solid transparent;
   background-clip: padding-box, border-box;
   background-origin: border-box;
-  backdrop-filter: blur(34px) saturate(225%) contrast(1.04);
-  -webkit-backdrop-filter: blur(34px) saturate(225%) contrast(1.04);
+  backdrop-filter: blur(36px) saturate(180%) contrast(1.04);
+  -webkit-backdrop-filter: blur(36px) saturate(180%) contrast(1.04);
 }
 
 body:not(.light-theme) .code-window,
@@ -6264,16 +6269,17 @@ body:not(.light-theme) .yggdrasil-leaf-pod,
 body:not(.light-theme) .airport-stop-marker,
 body:not(.light-theme) .airport-glass-panel,
 body:not(.light-theme) .playing-card,
-body:not(.light-theme) .contact-letter-surface {
+body:not(.light-theme) .contact-letter-surface,
+body:not(.light-theme) .skill-box-card,
+body:not(.light-theme) .navbar {
   background-image:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.10) 0%, rgba(20, 24, 38, 0.56) 45%, rgba(12, 16, 28, 0.68) 100%),
-    linear-gradient(130deg, rgba(255, 255, 255, 0.62) 0%, rgba(100, 225, 255, 0.42) 26%, rgba(145, 130, 255, 0.34) 52%, rgba(255, 130, 225, 0.38) 78%, rgba(255, 255, 255, 0.52) 100%);
+    linear-gradient(165deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 26%, rgba(12, 13, 16, 0.76) 56%, rgba(4, 5, 7, 0.88) 100%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.14) 45%, rgba(255, 255, 255, 0.08) 78%, rgba(255, 255, 255, 0.28) 100%);
   box-shadow:
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.48),
-    inset 1.5px 0 3px rgba(100, 220, 255, 0.22),
-    inset -1.5px 0 3px rgba(225, 130, 255, 0.20),
-    inset 0 -1.5px 2px rgba(94, 92, 230, 0.18),
-    0 18px 46px rgba(0, 0, 0, 0.48);
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.44),
+    inset 0 12px 24px -14px rgba(255, 255, 255, 0.20),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+    0 18px 46px rgba(0, 0, 0, 0.60);
 }
 
 body.light-theme .code-window,
@@ -6283,17 +6289,18 @@ body.light-theme .yggdrasil-leaf-pod,
 body.light-theme .airport-stop-marker,
 body.light-theme .airport-glass-panel,
 body.light-theme .playing-card,
-body.light-theme .contact-letter-surface {
+body.light-theme .contact-letter-surface,
+body.light-theme .skill-box-card,
+body.light-theme .navbar {
   background-image:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.68) 0%, rgba(215, 222, 236, 0.42) 55%, rgba(235, 240, 250, 0.54) 100%),
-    linear-gradient(130deg, rgba(255, 255, 255, 0.98) 0%, rgba(105, 200, 255, 0.48) 28%, rgba(165, 145, 255, 0.38) 56%, rgba(255, 165, 225, 0.44) 80%, rgba(255, 255, 255, 0.95) 100%);
+    linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.74) 32%, rgba(242, 243, 246, 0.66) 72%, rgba(234, 236, 240, 0.78) 100%),
+    linear-gradient(145deg, #FFFFFF 0%, rgba(255, 255, 255, 0.80) 50%, rgba(218, 220, 226, 0.90) 100%);
   box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
-    inset 1.5px 0 3px rgba(90, 200, 255, 0.22),
-    inset -1.5px 0 3px rgba(215, 135, 255, 0.18),
-    inset 0 -1px 2px rgba(255, 255, 255, 0.72),
-    0 0 0 0.75px rgba(15, 23, 42, 0.10),
-    0 16px 38px rgba(15, 23, 42, 0.10);
+    inset 0 2px 2px #FFFFFF,
+    inset 0 14px 26px -14px rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.72),
+    0 0 0 0.75px rgba(0, 0, 0, 0.11),
+    0 14px 36px rgba(0, 0, 0, 0.08);
 }
 
 /* iPad / Tablet Upper Navigation Bar (768px - 1024px) */
@@ -6462,27 +6469,27 @@ body.light-theme .contact-letter-surface {
     background-clip: padding-box, border-box;
     background-origin: border-box;
     background-image:
-      linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(20, 26, 40, 0.58)),
-      linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(100, 225, 255, 0.55), rgba(215, 130, 255, 0.50), rgba(255, 255, 255, 0.72));
-    backdrop-filter: blur(26px) saturate(215%);
-    -webkit-backdrop-filter: blur(26px) saturate(215%);
-    color: #F5F5F7;
+      linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(14, 15, 19, 0.76) 100%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.32));
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    color: #FFFFFF;
     box-shadow:
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45),
-      inset 0 -1px 1px rgba(100, 210, 255, 0.25),
-      0 8px 20px rgba(0, 0, 0, 0.35);
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.44),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.10),
+      0 8px 20px rgba(0, 0, 0, 0.45);
   }
 
   body.light-theme .btn-header-resume,
   body.light-theme .theme-toggle-btn {
     background-image:
-      linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(210, 218, 232, 0.46)),
-      linear-gradient(135deg, #FFFFFF, rgba(95, 200, 255, 0.58), rgba(205, 140, 255, 0.48), #FFFFFF);
+      linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(235, 236, 240, 0.78) 100%),
+      linear-gradient(145deg, #FFFFFF, rgba(220, 222, 228, 0.90));
     color: #111113;
     box-shadow:
-      inset 0 1.5px 1.5px #FFFFFF,
-      0 0 0 0.75px rgba(15, 23, 42, 0.12),
-      0 6px 16px rgba(15, 23, 42, 0.10);
+      inset 0 2px 2px #FFFFFF,
+      0 0 0 0.75px rgba(0, 0, 0, 0.12),
+      0 6px 16px rgba(0, 0, 0, 0.08);
   }
 
   /* Multipage Shell & Crisp Mobile Rhythm */
@@ -6734,9 +6741,9 @@ body.light-theme .contact-letter-surface {
 
   .mobile-proj-pill.active {
     color: #FFFFFF;
-    background: linear-gradient(135deg, rgba(10, 132, 255, 0.42), rgba(94, 92, 230, 0.36));
-    border-color: rgba(100, 210, 255, 0.62);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.32), 0 6px 16px rgba(10, 132, 255, 0.25);
+    background: linear-gradient(180deg, #2997FF 0%, #0071E3 100%);
+    border-color: rgba(255, 255, 255, 0.32);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 6px 16px rgba(10, 132, 255, 0.30);
   }
 
   body.light-theme .mobile-proj-pill {
@@ -6860,8 +6867,9 @@ body.light-theme .contact-letter-surface {
 
   .mobile-skill-tab.active {
     color: #FFFFFF;
-    background: linear-gradient(135deg, #0A84FF, #5E5CE6);
-    border-color: rgba(100, 210, 255, 0.55);
+    background: linear-gradient(180deg, #2997FF 0%, #0071E3 100%);
+    border-color: rgba(255, 255, 255, 0.32);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 4px 12px rgba(10, 132, 255, 0.28);
   }
 
   body.light-theme .mobile-skill-tab {
@@ -7014,17 +7022,17 @@ body.light-theme .contact-letter-surface {
     background-clip: padding-box, border-box;
     background-origin: border-box;
     background-image:
-      linear-gradient(155deg, rgba(255, 255, 255, 0.10), rgba(16, 22, 36, 0.62)),
-      linear-gradient(130deg, rgba(255, 255, 255, 0.52), rgba(10, 132, 255, 0.45), rgba(48, 209, 88, 0.45));
-    backdrop-filter: blur(26px) saturate(200%);
-    -webkit-backdrop-filter: blur(26px) saturate(200%);
+      linear-gradient(165deg, rgba(255, 255, 255, 0.12), rgba(10, 11, 14, 0.80)),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.40), rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.24));
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
   }
 
   body.light-theme .mobile-flight-radar {
     background-image:
-      linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(220, 226, 238, 0.46)),
-      linear-gradient(130deg, #FFFFFF, rgba(0, 113, 227, 0.42), rgba(4, 120, 87, 0.42));
-    box-shadow: 0 0 0 0.75px rgba(15, 23, 42, 0.10), inset 0 1px 1px #FFFFFF;
+      linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(235, 236, 240, 0.72)),
+      linear-gradient(145deg, #FFFFFF, rgba(218, 220, 226, 0.88));
+    box-shadow: 0 0 0 0.75px rgba(0, 0, 0, 0.11), inset 0 1.5px 1.5px #FFFFFF;
   }
 
   .mobile-flight-svg {
@@ -7054,7 +7062,7 @@ body.light-theme .contact-letter-surface {
 
   .m-flight-chip.active {
     color: #FFFFFF;
-    background: linear-gradient(135deg, #0A84FF, #30D158);
+    background: linear-gradient(180deg, #2997FF 0%, #0071E3 100%);
     border-color: rgba(255, 255, 255, 0.35);
   }
 
@@ -7143,8 +7151,8 @@ body.light-theme .contact-letter-surface {
 
   .mobile-card-pill.active {
     color: #FFFFFF;
-    background: linear-gradient(135deg, #0A84FF, #BF5AF2);
-    border-color: rgba(255, 255, 255, 0.42);
+    background: linear-gradient(180deg, #2997FF 0%, #0071E3 100%);
+    border-color: rgba(255, 255, 255, 0.35);
   }
 
   body.light-theme .mobile-card-pill {
@@ -7391,15 +7399,15 @@ body.light-theme .contact-letter-surface {
     background-clip: padding-box, border-box;
     background-origin: border-box;
     background-image:
-      linear-gradient(160deg, rgba(30, 36, 54, 0.76) 0%, rgba(14, 18, 28, 0.86) 100%),
-      linear-gradient(125deg, rgba(255, 255, 255, 0.72) 0%, rgba(100, 225, 255, 0.56) 28%, rgba(155, 130, 255, 0.45) 54%, rgba(255, 135, 225, 0.50) 78%, rgba(255, 255, 255, 0.65) 100%);
-    backdrop-filter: blur(34px) saturate(230%);
-    -webkit-backdrop-filter: blur(34px) saturate(230%);
+      linear-gradient(165deg, rgba(255, 255, 255, 0.12) 0%, rgba(12, 13, 16, 0.84) 45%, rgba(4, 5, 7, 0.92) 100%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.14) 45%, rgba(255, 255, 255, 0.32) 100%);
+    backdrop-filter: blur(36px) saturate(180%);
+    -webkit-backdrop-filter: blur(36px) saturate(180%);
     box-shadow:
-      0 20px 46px rgba(0, 0, 0, 0.56),
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45),
-      inset 1.5px 0 3px rgba(100, 220, 255, 0.25),
-      inset -1.5px 0 3px rgba(225, 130, 255, 0.22);
+      0 20px 46px rgba(0, 0, 0, 0.62),
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.44),
+      inset 0 8px 18px -10px rgba(255, 255, 255, 0.18),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.08);
   }
 
   .mobile-dock::-webkit-scrollbar {
@@ -7449,11 +7457,11 @@ body.light-theme .contact-letter-surface {
   .dock-item.active,
   .dock-more-btn.open {
     color: #FFFFFF;
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.22), rgba(100, 210, 255, 0.14));
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
     border-color: rgba(255, 255, 255, 0.34);
     box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.44),
-      0 4px 12px rgba(10, 132, 255, 0.24);
+      inset 0 1px 1px rgba(255, 255, 255, 0.42),
+      0 4px 12px rgba(0, 0, 0, 0.32);
   }
 
   .dock-item.active::after {
@@ -7463,8 +7471,8 @@ body.light-theme .contact-letter-surface {
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: var(--apple-cyan, #64D2FF);
-    box-shadow: 0 0 8px var(--apple-cyan, #64D2FF);
+    background: #FFFFFF;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
   }
 
   /* Launchpad "More" Popover Shelf Above Dock */
@@ -7542,15 +7550,15 @@ body.light-theme .contact-letter-surface {
     color: #30D158;
   }
 
-  /* macOS Tahoe Smoked Crystal + Prism TIR Light Mode for Dock & Popover */
+  /* Pure White Frosted Crystal Glass Light Mode for Dock */
   body.light-theme .mobile-dock {
     background-image:
-      linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(220, 226, 238, 0.62) 100%),
-      linear-gradient(125deg, #FFFFFF 0%, rgba(95, 200, 255, 0.55) 28%, rgba(165, 145, 255, 0.45) 54%, rgba(255, 165, 225, 0.50) 78%, #FFFFFF 100%);
+      linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(235, 236, 240, 0.78) 100%),
+      linear-gradient(145deg, #FFFFFF 0%, rgba(220, 222, 228, 0.90) 100%);
     box-shadow:
-      0 18px 44px rgba(15, 23, 42, 0.16),
+      0 18px 44px rgba(0, 0, 0, 0.10),
       0 0 0 0.75px rgba(0, 0, 0, 0.12),
-      inset 0 1.5px 1.5px #FFFFFF;
+      inset 0 2px 2px #FFFFFF;
   }
 
   body.light-theme .dock-item {
@@ -7560,16 +7568,17 @@ body.light-theme .contact-letter-surface {
   body.light-theme .dock-item.active,
   body.light-theme .dock-more-btn.open {
     color: #111113;
-    background: rgba(255, 255, 255, 0.82);
-    border-color: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.90);
+    border-color: rgba(255, 255, 255, 0.98);
     box-shadow:
       inset 0 1px 1px #FFFFFF,
+      0 0 0 0.5px rgba(0, 0, 0, 0.08),
       0 4px 12px rgba(0, 0, 0, 0.08);
   }
 
   body.light-theme .dock-item.active::after {
-    background: #007AFF;
-    box-shadow: 0 0 6px rgba(0, 122, 255, 0.55);
+    background: #111113;
+    box-shadow: none;
   }
 
   body.light-theme .dock-more-popover {
@@ -7753,13 +7762,13 @@ body.light-theme .persona-switch-row {
 }
 
 body.light-theme #projects {
-  background: rgba(235, 230, 224, 0.72);
+  background: rgba(244, 245, 248, 0.85);
   border-top: 1px solid rgba(0, 0, 0, 0.06);
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 body:not(.light-theme) #projects {
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(255, 255, 255, 0.015);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
