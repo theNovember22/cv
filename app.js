@@ -748,8 +748,8 @@ document.addEventListener("DOMContentLoaded", () => {
       // On tablet / mobile, runway SVG is hidden and career stops act as an interactive accordion timeline
       if (window.innerWidth <= 1024) {
         if (!mobileAccordionInitialized) {
-          airportTerminals.forEach((card, idx) => {
-            if (card) card.classList.toggle("terminal-open", idx === 0);
+          airportTerminals.forEach((card) => {
+            if (card) card.classList.remove("terminal-open");
           });
           mobileAccordionInitialized = true;
           syncMobileTerminalHints();
@@ -1080,12 +1080,31 @@ document.addEventListener("DOMContentLoaded", () => {
         card.classList.toggle("terminal-open", i === activeMobileGate);
         card.classList.toggle("active-dest", i === activeMobileGate);
       });
+    } else {
+      mobileAirportTerms.forEach((card, i) => {
+        if (!card) return;
+        card.classList.toggle("active-dest", i === activeMobileGate);
+      });
     }
+    mobileAirportTerms.forEach((card) => {
+      const hintLabel = card?.querySelector(".mobile-tap-hint span");
+      if (hintLabel) {
+        hintLabel.textContent = card.classList.contains("terminal-open") ? "Tap to collapse" : "Tap to inspect";
+      }
+    });
   }
 
   mobileFlightChips.forEach((chip) => {
     chip.addEventListener("click", () => {
-      selectMobileFlightGate(Number(chip.getAttribute("data-gate-idx") || 0), true);
+      const idx = Number(chip.getAttribute("data-gate-idx") || 0);
+      const targetCard = mobileAirportTerms[idx];
+      const alreadyOpen = Boolean(targetCard && targetCard.classList.contains("terminal-open") && idx === activeMobileGate);
+      selectMobileFlightGate(idx, !alreadyOpen);
+      if (alreadyOpen && targetCard) {
+        targetCard.classList.remove("terminal-open");
+        const hintLabel = targetCard.querySelector(".mobile-tap-hint span");
+        if (hintLabel) hintLabel.textContent = "Tap to inspect";
+      }
     });
   });
   mobileAirportTerms.forEach((card, i) => {
@@ -1101,10 +1120,10 @@ document.addEventListener("DOMContentLoaded", () => {
   refreshExperienceRunway = () => {
     if (typeof prevRefreshExp === "function") prevRefreshExp();
     if (window.innerWidth < 768) {
-      selectMobileFlightGate(activeMobileGate, true);
+      selectMobileFlightGate(activeMobileGate, false);
     }
   };
-  selectMobileFlightGate(0, true);
+  selectMobileFlightGate(0, false);
 
   // D. Playing Cards Interactive Fanned Deck on Mobile (< 768px)
   const playingCards = Array.from(document.querySelectorAll(".playing-card"));
